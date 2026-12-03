@@ -5146,8 +5146,9 @@
   {
     "name": "Claim and Contain",
     "CN": "夺球与协防",
-    "timestamp": 1796021501020,
-    "source": "快如闪电任务"
+    "timestamp": 1796291296219,
+    "source": "快如闪电任务",
+    "futgg_id": "2708"
   },
   {
     "name": "Lightning in a Bottle",
@@ -5175,30 +5176,30 @@
   },
   {
     "name": "Ones to Watch Retro 18 [SP 27]",
-    "CN": "",
-    "timestamp": 1796281436266,
-    "source": "fut.gg",
+    "CN": "焦点球员回顾18",
+    "timestamp": 1796289872039,
+    "source": "装饰",
     "futgg_id": "2503"
   },
   {
     "name": "Ones to Watch Retro 19 [SP+ 26]",
-    "CN": "",
-    "timestamp": 1796281436266,
-    "source": "fut.gg",
+    "CN": "焦点球员回顾19",
+    "timestamp": 1796289813623,
+    "source": "装饰",
     "futgg_id": "2504"
   },
   {
     "name": "Ones to Watch Retro 20 [SP+ 26]",
-    "CN": "",
-    "timestamp": 1796281436266,
-    "source": "fut.gg",
+    "CN": "焦点球员回顾20",
+    "timestamp": 1796289761417,
+    "source": "装饰",
     "futgg_id": "2505"
   },
   {
     "name": "Closed Beta Participation Badge",
     "CN": "封闭测试参与徽章",
-    "timestamp": 1796281436266,
-    "source": "fut.gg",
+    "timestamp": 1796289716880,
+    "source": "装饰",
     "futgg_id": "2529"
   },
   {
@@ -5224,16 +5225,16 @@
   },
   {
     "name": "FC Pro Competitor Badge",
-    "CN": "",
-    "timestamp": 1796281436267,
-    "source": "fut.gg",
+    "CN": "FC Pro竞争对手徽章",
+    "timestamp": 1796289808905,
+    "source": "装饰",
     "futgg_id": "2638"
   },
   {
     "name": "Cosmic Drift",
-    "CN": "",
-    "timestamp": 1796281436267,
-    "source": "fut.gg",
+    "CN": "宇宙漂移",
+    "timestamp": 1796289802672,
+    "source": "装饰",
     "futgg_id": "2655"
   },
   {
@@ -5257,15 +5258,16 @@
   },
   {
     "name": "Quiet Genius",
-    "CN": "Quiet Genius",
-    "timestamp": 1796288216937,
+    "CN": "低调天才",
+    "timestamp": 1796289581794,
     "source": "高级通行证"
   },
   {
     "name": "HOF Talisman",
-    "CN": "名人堂之盾",
-    "timestamp": 1796288301135,
-    "source": "收藏馆代币"
+    "CN": "名人堂核心",
+    "timestamp": 1796289960426,
+    "source": "收藏馆代币",
+    "futgg_id": "2714"
   },
   {
     "name": "Mohawk Magic",
@@ -5282,8 +5284,9 @@
   {
     "name": "The Robot",
     "CN": "机器人",
-    "timestamp": 1796288359934,
-    "source": "通行证"
+    "timestamp": 1796291308355,
+    "source": "通行证",
+    "futgg_id": "2723"
   },
   {
     "name": "Cold Tuesday Night",
@@ -5294,69 +5297,63 @@
   {
     "name": "Grafter",
     "CN": "球场工兵",
-    "timestamp": 1796288446836,
-    "source": "500英超代币"
+    "timestamp": 1796289980213,
+    "source": "500英超代币",
+    "futgg_id": "2725"
   },
   {
     "name": "Get It in the Mixer",
     "CN": "吊入禁区",
-    "timestamp": 1796288497313,
-    "source": "500英超代币"
+    "timestamp": 1796290002238,
+    "source": "500英超代币",
+    "futgg_id": "2726"
   },
   {
     "name": "HOF Shield",
     "CN": "名人堂之盾",
-    "timestamp": 1796289209793,
-    "source": "fut.gg",
-    "futgg_id": "2712"
+    "timestamp": 1796289521782,
+    "source": "名人堂代币"
   },
   {
     "name": "Season 3 Badge [SP 27]",
     "CN": "第 3 赛季徽章 [SP 27]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2715"
   },
   {
     "name": "Viking Row [SP+ 5]",
     "CN": "维京划船 [SP+ 5]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2716"
   },
   {
     "name": "Quiet Genius [SP+ 24]",
     "CN": "低调天才 [SP+ 24]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2718"
   },
   {
     "name": "Gamechanger+ [SP 28]",
     "CN": "颠覆者+ [SP 28]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2719"
   },
   {
     "name": "Mohawk Magic [SP 16]",
     "CN": "莫西干魔法 [SP 16]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2721"
   },
   {
     "name": "Heavyweight Finisher [SP 7]",
     "CN": "重量级终结者 [SP 7]",
-    "timestamp": 1796289209793,
+    "timestamp": 1796292348248,
     "source": "fut.gg",
     "futgg_id": "2722"
-  },
-  {
-    "name": "The Robot [SP 15]",
-    "CN": "机械舞 [SP 15]",
-    "timestamp": 1796289209793,
-    "source": "fut.gg",
-    "futgg_id": "2723"
   }
 ]
