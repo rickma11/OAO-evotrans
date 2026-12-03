@@ -66,10 +66,13 @@ jobs:
           python-version: '3.11'
 
       - name: Check Gitee token
+        id: token
         run: |
           if [ -z "$GITEE_TOKEN" ]; then
-            echo "ERROR: 缺少 Secret GITEE_TOKEN，无法推送 Gitee。"
-            exit 1
+            echo "::warning::缺少 Secret GITEE_TOKEN，本次只演算不推送（词典不会被改动）"
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
           fi
 
       # 从 Gitee 拉最新词典作为基准（本地副本可能落后，见 2026-12-03 记录）
@@ -103,7 +106,7 @@ jobs:
 
       # 直推 Gitee master（镜像工作流随后会把词典同步回 GitHub / jsDelivr）
       - name: Push to Gitee
-        if: steps.check.outputs.changed == 'true'
+        if: steps.check.outputs.changed == 'true' && steps.token.outputs.has_token == 'true'
         run: |
           set -uo pipefail
           git config user.name "我要欧啊欧"
@@ -113,10 +116,18 @@ jobs:
           # 以远端最新 master 为基线，把本次生成的词典内容放上去。
           # 不在本仓库提交——本仓库的镜像工作流会把 Gitee 覆盖回 GitHub，
           # 在这里提交会被覆盖回去。改动只经 gitee remote 直推 master。
-          git show gitee/master:evolutions1.json > evolutions1.json
+          if ! git show gitee/master:evolutions1.json > evolutions1.json 2>/dev/null; then
+            echo "ERROR: 无法从 Gitee master 读取 evolutions1.json，中止推送"
+            exit 1
+          fi
+          if [ ! -s evolutions1.json ]; then
+            echo "ERROR: 从 Gitee 取回的词典为空，中止推送"
+            exit 1
+          fi
           # 用远端最新词典重跑一次同步（幂等；基准已是最新，不会重复新增）
           python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
-          git add evolutions1.json
+          # 只提交词典一个文件，避免带上工作区其它改动
+          git add -- evolutions1.json
           if git diff --cached --quiet; then
             echo "远端已是最新，无需推送。"
             exit 0
@@ -124,6 +135,7 @@ jobs:
           git diff --cached --stat
           git commit -m "chore(词典): 自动同步 fut.gg 进化词条"
           git push gitee HEAD:master
+          echo "已推送 Gitee master，词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
           echo "已推送 Gitee master"
 
       - name: Summary
@@ -132,6 +144,13 @@ jobs:
           {
             echo "### fut.gg 进化词典同步"
             echo ""
-            echo "- 变更: ${{ steps.check.outputs.changed || 'n/a' }}"
+            echo "- 词典有变更: ${{ steps.check.outputs.changed || 'n/a' }}"
+            echo "- Gitee Token: ${{ steps.token.outputs.has_token || 'n/a' }}"
+            if [ "${{ steps.check.outputs.changed }}" = "true" ] && [ "${{ steps.token.outputs.has_token }}" != "true" ]; then
+              echo ""
+              echo "> ⚠️ 检测到新进化，但缺少 Secret GITEE_TOKEN，**未推送到 Gitee**。"
+              echo "> 请在 GitHub 仓库 Settings → Secrets → Actions 新增 GITEE_TOKEN 后重跑。"
+            fi
+            echo ""
             echo "- 时间: $(date -u +'%Y-%m-%d %H:%M UTC')"
           } >> "$GITHUB_STEP_SUMMARY"
