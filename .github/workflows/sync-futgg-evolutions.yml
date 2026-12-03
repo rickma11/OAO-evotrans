@@ -19,6 +19,13 @@ name: Sync fut.gg evolutions (dictionary)
 #   会被下次镜像覆盖回去，形成循环。故本工作流用 Gitee PAT 直推 Gitee master，
 #   由镜像工作流负责把结果同步回 GitHub / jsDelivr。
 #
+# ⚠️ 为何推送前必须把 HEAD 对齐到 Gitee master（2026-12-03 run #2 事故）：
+#   Gitee master 与本仓库 main 是两条「无共同祖先」的独立历史（镜像结构，
+#   根提交不同：fa84a8c vs f252b1c）。CI 在 GitHub 历史上产生的 commit
+#   无法 fast-forward 进 Gitee master，push 必然被拒（non-fast-forward）。
+#   因此推送前先把 HEAD 与工作区对齐到 Gitee master，再在它之上提交，
+#   保证 push 恒为 fast-forward；并对「远端刚被别人改动」做 3 次重试。
+#
 # 触发：仅 workflow_dispatch（由 cron-job.org 定时 POST 触发，或手动触发）。
 #   调度不在本文件内（禁用 GitHub 原生 schedule，与 fetch-fc27 数据管线同口径），
 #   避免 native schedule runner 排队延迟与第三方重复跑。
@@ -86,22 +93,46 @@ jobs:
             echo "ERROR: 从 Gitee 拉取 evolutions1.json 失败"
             exit 1
           fi
+          # 基准快照：判定「有无新增」时与它比，而不是与 GitHub HEAD 比。
+          # GitHub main 是镜像副本，长期落后于 Gitee；若与 HEAD 比会恒为「有变更」，
+          # 导致没有新增时也去提交推送（2026-12-03 run #2 即此现象）。
+          cp evolutions1.json "$RUNNER_TEMP/evolutions1.base.json"
           echo "基准词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
 
       - name: Sync fut.gg evolutions
         run: |
           python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
 
+      # 判定有无新增：与 Gitee 基准快照做「语义比对」（忽略缩进/尾换行差异）
       - name: Detect changes
         id: check
         run: |
-          if git diff --quiet -- evolutions1.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "无新增进化词条，无需推送。"
+          set -uo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/detect.txt"
+          import json, os
+          tmp = os.environ['RUNNER_TEMP']
+          with open(os.path.join(tmp, 'evolutions1.base.json'), encoding='utf-8') as f:
+              base = json.load(f)
+          with open('evolutions1.json', encoding='utf-8') as f:
+              new = json.load(f)
+          base_names = set(e.get('name') for e in base)
+          added = [e.get('name') for e in new if e.get('name') not in base_names]
+          print('changed=' + ('true' if base != new else 'false'))
+          print('base_count=' + str(len(base)))
+          print('new_count=' + str(len(new)))
+          print('added=' + str(len(added)))
+          if added:
+              print('added_names=' + ', '.join(str(n) for n in added))
+          PY
+          cat "$RUNNER_TEMP/detect.txt"
+          for k in changed base_count new_count added; do
+            v=$(grep "^${k}=" "$RUNNER_TEMP/detect.txt" | head -1 | cut -d= -f2-)
+            echo "${k}=${v}" >> "$GITHUB_OUTPUT"
+          done
+          if [ "$(grep '^changed=' "$RUNNER_TEMP/detect.txt" | head -1 | cut -d= -f2)" = "true" ]; then
+            git diff --no-index --stat "$RUNNER_TEMP/evolutions1.base.json" evolutions1.json || true
           else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            git diff --stat -- evolutions1.json
-            git diff -- evolutions1.json | tail -n 80
+            echo "无新增进化词条，无需推送。"
           fi
 
       # 直推 Gitee master（镜像工作流随后会把词典同步回 GitHub / jsDelivr）
@@ -112,31 +143,48 @@ jobs:
           git config user.name "我要欧啊欧"
           git config user.email "rickma11@users.noreply.gitee.com"
           git remote add gitee "https://rickma11:${GITEE_TOKEN}@gitee.com/rickma11/OAO-evotrans.git"
-          git fetch gitee master
-          # 以远端最新 master 为基线，把本次生成的词典内容放上去。
-          # 不在本仓库提交——本仓库的镜像工作流会把 Gitee 覆盖回 GitHub，
-          # 在这里提交会被覆盖回去。改动只经 gitee remote 直推 master。
-          if ! git show gitee/master:evolutions1.json > evolutions1.json 2>/dev/null; then
-            echo "ERROR: 无法从 Gitee master 读取 evolutions1.json，中止推送"
-            exit 1
-          fi
-          if [ ! -s evolutions1.json ]; then
-            echo "ERROR: 从 Gitee 取回的词典为空，中止推送"
-            exit 1
-          fi
-          # 用远端最新词典重跑一次同步（幂等；基准已是最新，不会重复新增）
-          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
-          # 只提交词典一个文件，避免带上工作区其它改动
-          git add -- evolutions1.json
-          if git diff --cached --quiet; then
-            echo "远端已是最新，无需推送。"
-            exit 0
-          fi
-          git diff --cached --stat
-          git commit -m "chore(词典): 自动同步 fut.gg 进化词条"
-          git push gitee HEAD:master
-          echo "已推送 Gitee master，词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
-          echo "已推送 Gitee master"
+          # 每次推送前都重新对齐到 Gitee master 顶点，保证 push 是 fast-forward
+          for attempt in 1 2 3; do
+            echo "--- 推送尝试 ${attempt}/3 ---"
+            if ! git fetch gitee "+master:refs/remotes/gitee/master"; then
+              echo "ERROR: 拉取 Gitee master 失败，中止推送"
+              exit 1
+            fi
+            if ! git show FETCH_HEAD:evolutions1.json > "$RUNNER_TEMP/gitee_evolutions1.json" 2>/dev/null; then
+              echo "ERROR: 无法从 Gitee master 读取 evolutions1.json，中止推送"
+              exit 1
+            fi
+            if [ ! -s "$RUNNER_TEMP/gitee_evolutions1.json" ]; then
+              echo "ERROR: 从 Gitee 取回的词典为空，中止推送"
+              exit 1
+            fi
+            if [ ! -f scripts/sync_futgg_evolutions.py ]; then
+              echo "ERROR: Gitee master 基线里缺少 scripts/sync_futgg_evolutions.py，中止推送"
+              exit 1
+            fi
+            # HEAD 与工作区对齐到 Gitee master：新 commit 的父提交 = Gitee master 顶点
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/gitee_evolutions1.json" evolutions1.json
+            # 用最新基准重跑同步（幂等：基准已是最新，不会重复新增）
+            if ! python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json; then
+              echo "ERROR: 同步脚本执行失败，中止推送"
+              exit 1
+            fi
+            git add -- evolutions1.json
+            if git diff --cached --quiet; then
+              echo "远端已是最新，无需推送。"
+              exit 0
+            fi
+            git diff --cached --stat
+            git commit -m "chore(词典): 自动同步 fut.gg 进化词条"
+            if git push gitee HEAD:master; then
+              echo "已推送 Gitee master，词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
+              exit 0
+            fi
+            echo "第 ${attempt} 次推送被拒（可能远端刚被改动），重新对齐后重试"
+          done
+          echo "ERROR: 连续 3 次推送均失败，词典未能写入 Gitee，请检查日志"
+          exit 1
 
       - name: Summary
         if: always()
@@ -146,6 +194,9 @@ jobs:
             echo ""
             echo "- 词典有变更: ${{ steps.check.outputs.changed || 'n/a' }}"
             echo "- Gitee Token: ${{ steps.token.outputs.has_token || 'n/a' }}"
+            echo "- 基准条数: ${{ steps.check.outputs.base_count || 'n/a' }}"
+            echo "- 同步后条数: ${{ steps.check.outputs.new_count || 'n/a' }}"
+            echo "- 新增条数: ${{ steps.check.outputs.added || 'n/a' }}"
             if [ "${{ steps.check.outputs.changed }}" = "true" ] && [ "${{ steps.token.outputs.has_token }}" != "true" ]; then
               echo ""
               echo "> ⚠️ 检测到新进化，但缺少 Secret GITEE_TOKEN，**未推送到 Gitee**。"
