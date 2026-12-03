@@ -1,15 +1,15 @@
 {
-  "version": "27.0.3.5",
+  "version": "27.0.4.1",
   "loader_version": "27.0.4",
   "bundles": [
     {
       "id": "oao-translate",
-      "version": "27.0.3.5",
+      "version": "27.0.4.1",
       "enabled": true,
-      "release_date": "2026-11-06",
-  "update_notes": [
-    "优化进化翻译表现"
-  ],
+      "release_date": "2026-12-02",
+      "update_notes": [
+        "支持fut.gg中文格式，中文进化名字增加来源、英文"
+      ],
       "codeUrls": [
         "https://gitee.com/rickma11/OAO-evotrans/raw/master/remote-loader/oao-bundle.js",
         "https://raw.githubusercontent.com/rickma11/OAO-evotrans/master/remote-loader/oao-bundle.js",

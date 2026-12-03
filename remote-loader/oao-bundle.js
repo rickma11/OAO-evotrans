@@ -664,6 +664,81 @@
     document.head.appendChild(style);
   }
 
+  // futbin 进化卡片（.evolutions-card-top）样式修复
+  // 根因：进化名译成中文后变长（如「雷霆出击高级徽章 (Thunderstruck Premium Badge)」），
+  //       而中文可在任意两字之间断行，使 .evolution-badge 的 min-content 宽度只剩一个字，
+  //       flex 收缩时徽章被压扁、「奖 / 励」被折成两行竖排（英文版因单词不可断行而从不复现）。
+  // 修复：徽章禁止换行 + 禁止参与收缩，横向完整显示。
+  // 另外：卡片右上角「徽章 + Pathways 图标」所在的容器自带 flex-wrap + max-width:50%，
+  //       窄列（约 230px）时收缩溢出，图标会被挤到下一行；此处让该容器不换行、不收缩，保持一行。
+  const EVOLUTION_CARD_STYLES = `
+  .evolution-badge {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .evolutions-card-top > .xs-row.justify-end,
+  .evolutions-card-top > div:has(.evolution-badge) {
+    flex-shrink: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  `;
+
+  // 注入进化卡片样式（幂等：按 id 判定，避免重复注入）
+  function injectEvolutionCardStyles() {
+    if (!document.head) return;
+    if (document.getElementById('oao-evolution-card-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'oao-evolution-card-styles';
+    style.textContent = EVOLUTION_CARD_STYLES;
+    document.head.appendChild(style);
+  }
+
+  // futbin 进化页固定格式文案
+  // 页面原文形如 "Season 2 Level: 16" / "125 Champs Tokens"，整串不在字典里，必须按格式解析。
+  // 译文模板内置默认值；字典（built-in-dictionaries.json 的 futbin 段）收录同名词条时可覆盖措辞。
+  const FUTBIN_FIXED_FORMATS = [
+    { re: /^Season\s*(\d+)\s*Level:?\s*(\d+)$/i, dictKey: 'OAO_Season_Level', tmpl: '第{1}赛季 第{2}级' },
+    { re: /^(\d+)\s+Champs\s+Tokens$/i, dictKey: 'OAO_Champs_Tokens', tmpl: '{1} 周赛代币' }
+  ];
+
+  // 翻译 futbin 固定格式文案，未命中返回 null
+  function translateFutbinFixedFormat(text, dict, options) {
+    if (!text) return null;
+    for (const fmt of FUTBIN_FIXED_FORMATS) {
+      const m = text.match(fmt.re);
+      if (!m) continue;
+      let tmpl = fmt.tmpl;
+      const dv = dict ? dict[fmt.dictKey] : null;
+      if (dv) {
+        const v = getTranslationValue(dv, options && options.useShortenTerms, fmt.dictKey);
+        if (v && typeof v === 'string') tmpl = v;
+      }
+      return tmpl.replace(/\{(\d+)\}/g, (_, i) => (m[Number(i)] !== undefined ? m[Number(i)] : ''));
+    }
+    return null;
+  }
+
+  // 扫描 futbin 页面文本节点，翻译固定格式文案
+  // 覆盖三处位置：卡片右上徽章、进化提升栏（.evolution-upgrade）、卡片底部 UNLOCK/EXPIRES 信息行
+  function applyFutbinFixedFormats(root, dict, options) {
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const raw = node.nodeValue;
+      if (!raw) continue;
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      // 预筛：只有疑似固定格式的文本才做正则匹配，避免全量扫描开销
+      if (!/season|champs\s+tokens/i.test(trimmed)) continue;
+      const translated = translateFutbinFixedFormat(trimmed, dict, options);
+      if (translated && translated !== trimmed) {
+        node.nodeValue = raw.replace(trimmed, translated);
+      }
+    }
+  }
+
+
   // 页面检测函数
   function isUtWebPage() {
     return location.href.includes('ultimate-team/web-app');
@@ -964,6 +1039,11 @@
 
     injectSidebarStyles();
     syncSidebarState();
+
+    // futbin 进化卡片样式修复：长中文进化名会把「奖励」徽章挤成竖排（幂等注入，翻译阶段会再兜底一次）
+    if (window.location.hostname.includes('futbin.com')) {
+      injectEvolutionCardStyles();
+    }
 
     if (typeof preloadEvolutionDictionary === 'function') {
       preloadEvolutionDictionary();
@@ -2868,9 +2948,9 @@ function showTranslationsByCategory(category) {
                   evolutionDictionary = dictionaries.evolutions;
                   extraDictionaries.push(evolutionDictionary);
                 }
-                // futgg evolutions 页面需要始终包含 evolutionDictionary，用于特殊处理
-                const isFutggEvolutionsPage = window.location.href === 'https://www.fut.gg/evolutions/' ||
-                                             window.location.href.includes('fut.gg/evolutions');
+                // futgg evolutions 页面需要始终包含 evolutionDictionary，用于特殊处理（兼容 /zh-cn/ 前缀）
+                const futggPath = window.location.pathname.replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/, '');
+                const isFutggEvolutionsPage = futggPath.startsWith('/evolutions');
                 if (isFutggEvolutionsPage && !evolutionDictionary) {
                   evolutionDictionary = dictionaries.evolutions;
                   extraDictionaries.push(evolutionDictionary);
@@ -3765,6 +3845,41 @@ function showMessage(message, type = 'info') {
     if (displayText && String(displayText).indexOf(source) !== -1) return '';
     return '【' + source + '】';
   }
+
+  // 统一按当前进化格式生成显示文本（正向翻译与中文反查共用）
+  // translation: 中文译名; key: 英文原名; source: 来源(字典 source 字段); suffix: 名称后缀; fcSuffix: EA SPORTS FC 年份后缀
+  // 格式: 0=中文(英文)  1=【来源】中文  2=英文原样  3=【来源】中文(英文)
+  // 复用线上已有的 evoDisplayKey / evoDisplaySuffix / buildEvoSourcePrefix，
+  // 保证与被替换的分支逐字等价（key 剥离 [SP+ N]/[Store] 后缀、来源前缀不重复）。
+  function formatEvoDisplay(translation, key, source, suffix, fcSuffix) {
+    suffix = suffix || '';
+    fcSuffix = fcSuffix || '';
+    const cn = translation || key;
+    const dispKey = evoDisplayKey(key);
+    const dispSuffix = evoDisplaySuffix(suffix);
+    const src = buildEvoSourcePrefix(source, cn);
+    const tail = dispSuffix + fcSuffix;
+    switch (evolutionFormat) {
+      case 1:
+        return `${src}${cn}${tail}`;
+      case 2:
+        return `${dispKey}${tail}`;
+      case 3:
+        return `${src}${cn} (${dispKey})${tail}`;
+      case 0:
+      default:
+        return `${cn} (${dispKey})${tail}`;
+    }
+  }
+
+  // 中文反查：页面文本已是中文（官网中文页或其他插件抢先翻译）时，
+  // 反查英文 key + 来源，再按当前进化格式输出。
+  function reverseLookupAndFormat(dict, pageText, platformId, idFieldName, options, suffix, fcSuffix) {
+    const reverseResult = reverseLookupEvolution(dict, pageText, platformId, idFieldName, options);
+    if (!reverseResult) return null;
+    return formatEvoDisplay(reverseResult.translation, reverseResult.key, reverseResult.source, suffix, fcSuffix);
+  }
+
 
   // futbin 通行证等级 badge（"Season N Level: M"）→ 统一翻成「通行证M级」（用户决定不区分高级/普通）
 
@@ -6525,15 +6640,15 @@ function showMessage(message, type = 'info') {
       }
       allDictionaries.push(dictionary);
       
-      // 检查是否是 evo-lab/evolutions 页面
-      const isEvolutionsPage = window.location.href.includes('evo-lab/evolutions');
-      const isFutggEvolutionsPage = window.location.href === 'https://www.fut.gg/evolutions/' ||
-                                     (window.location.href.includes('fut.gg/evolutions') && !window.location.href.includes('/evo-lab/'));
-      const isFutggEvolvePage = window.location.href.includes('/evo-lab/evolve');
-      const isFutggEvolutionsLabPage = window.location.href.includes('/evo-lab/evolutions');
+      // 官网支持简体中文后路径带 /zh-cn/ 前缀，用 pathname 归一化后的子串匹配统一兼容
+      const futggPath = window.location.pathname.replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/, '');
+      const isEvolutionsPage = futggPath.includes('evo-lab/evolutions');
+      const isFutggEvolutionsPage = futggPath.startsWith('/evolutions') && !futggPath.includes('/evo-lab/');
+      const isFutggEvolvePage = futggPath.includes('/evo-lab/evolve');
+      const isFutggEvolutionsLabPage = futggPath.includes('/evo-lab/evolutions');
       // evo-lab 主页面（含抽屉弹出的 drawer-title）：/evo-lab/ 和 /evo-lab/evolve/ 都需要处理
-      const isFutggEvoLabPage = window.location.pathname === '/evo-lab' ||
-                                 window.location.pathname === '/evo-lab/' ||
+      const isFutggEvoLabPage = futggPath === '/evo-lab' ||
+                                 futggPath === '/evo-lab/' ||
                                  isFutggEvolvePage;
       const isFutggPlayerEvolutionsPage = window.location.href.includes('/players/') && window.location.href.includes('/evolutions/');
       const isFutggYourUpgradesPage = window.location.href.includes('/evo-lab/your-upgrades');
@@ -7158,6 +7273,15 @@ function showMessage(message, type = 'info') {
             }
           }
 
+          // 中文反查：官网中文页标题已是中文名时，反查英文 key + 来源再按格式输出
+          if (!translated && options.evolutionDictionary) {
+            const formatted = reverseLookupAndFormat(options.evolutionDictionary, baseText, futggId, 'futgg_id', options, suffix, fcSuffix);
+            if (formatted) {
+              h1.textContent = formatted;
+              translated = true;
+            }
+          }
+
           // 如果还是没找到翻译且是英文格式，保持原样
           if (!translated && evolutionFormat === 2) {
             // 保持原样，不翻译
@@ -7345,20 +7469,7 @@ function showMessage(message, type = 'info') {
                       if (!isRevFromEvolutionDict) {
                         textSpan.textContent = evoDisplayKey(reverseResult.translation) + evoDisplaySuffix(suffix);
                       } else {
-                        switch (evolutionFormat) {
-                          case 0: // 中文（英文）
-                            textSpan.textContent = `${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
-                            break;
-                          case 1: // 来源中文
-                            textSpan.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation}${evoDisplaySuffix(suffix)}`;
-                            break;
-                          case 2: // 英文
-                            textSpan.textContent = evoDisplayKey(reverseResult.key) + evoDisplaySuffix(suffix);
-                            break;
-                          case 3: // 【来源】中文（英文）
-                            textSpan.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
-                            break;
-                        }
+                        textSpan.textContent = formatEvoDisplay(reverseResult.translation, reverseResult.key, reverseResult.source, suffix);
                       }
                       translated = true;
                     }
@@ -8075,9 +8186,14 @@ function showMessage(message, type = 'info') {
               const translation = getTranslationValue(selectedEntry, options.useShortenTerms, key);
               // 有中文翻译则显示「中文（英文）」，否则保持英文
               if (translation && translation !== key) {
-                finalText = `${translation} (${evoDisplayKey(key)})${evoDisplaySuffix(suffix)}`;
+                finalText = formatEvoDisplay(translation, key, getSourceValue(selectedEntry, suffix), suffix);
               }
             }
+          }
+
+          // 中文反查：官网中文页标题已是中文名时，反查英文 key + 来源再按格式输出
+          if (!finalText && options.evolutionDictionary) {
+            finalText = reverseLookupAndFormat(options.evolutionDictionary, baseText, null, null, options, suffix);
           }
 
           // 仅在能翻译时修改文本；无法翻译则保留原始英文
@@ -9108,6 +9224,14 @@ function showMessage(message, type = 'info') {
       const isFutbinPlayerPage = /\/\d+\/player\//.test(window.location.pathname);
       const isFutbinPlayerEvolutionPage = window.location.href.includes('/player/') && window.location.href.includes('/evolution');
       const isFutbinEvolutionBuilderPage = window.location.href.includes('/evolutions/builder/');
+
+      // futbin 进化卡片样式修复：长中文进化名会把「奖励」徽章挤成竖排，需注入修复样式（幂等）
+      if (window.location.hostname.includes('futbin.com')) {
+        injectEvolutionCardStyles();
+
+        // futbin 固定格式文案翻译：Season N Level: M → 第N赛季 第M级；N Champs Tokens → N 周赛代币
+        applyFutbinFixedFormats(root, dictionary, options);
+      }
 
       // 针对 futbin 页面的下拉菜单（如顶部菜单栏的 Squads 下拉菜单）进行特殊处理
       // 这些元素应该只使用通用字典翻译，不使用进化字典
@@ -10228,20 +10352,8 @@ function showMessage(message, type = 'info') {
                     translation = getTranslationValue(dictValue, options.useShortenTerms, key);
                   }
                   
-                  // easysbc 只展示中文翻译，不显示来源前缀
-                  // easysbc 不支持格式3，回退到格式0（中文（英文））
-                  const displayFormat = evolutionFormat === 3 ? 0 : evolutionFormat;
-                  switch (displayFormat) {
-                    case 0: // 中文（英文）
-                      p.textContent = `${translation || key} (${key})${numberSuffix}`;
-                      break;
-                    case 1: // 中文（只显示中文翻译，不显示来源）
-                      p.textContent = `${translation || key}${numberSuffix}`;
-                      break;
-                    case 2: // 英文
-                      p.textContent = key + numberSuffix;
-                      break;
-                  }
+                  // 正向翻译统一按进化格式输出，来源取自字典 source 字段
+                  p.textContent = formatEvoDisplay(translation, key, getSourceValue(dictValue), numberSuffix);
                   translated = true;
                   break;
                 }
@@ -10309,20 +10421,8 @@ function showMessage(message, type = 'info') {
                     translation = getTranslationValue(dictValue, options.useShortenTerms, key);
                   }
                   
-                  // easysbc 只展示中文翻译，不显示来源前缀
-                  // easysbc 不支持格式3，回退到格式0（中文（英文））
-                  const displayFormat = evolutionFormat === 3 ? 0 : evolutionFormat;
-                  switch (displayFormat) {
-                    case 0: // 中文（英文）
-                      h2.textContent = `${translation || key} (${key})${numberSuffix}`;
-                      break;
-                    case 1: // 中文（只显示中文翻译，不显示来源）
-                      h2.textContent = `${translation || key}${numberSuffix}`;
-                      break;
-                    case 2: // 英文
-                      h2.textContent = key + numberSuffix;
-                      break;
-                  }
+                  // 正向翻译统一按进化格式输出，来源取自字典 source 字段
+                  h2.textContent = formatEvoDisplay(translation, key, getSourceValue(dictValue), numberSuffix);
                   translated = true;
                   break;
                 }
@@ -10389,20 +10489,8 @@ function showMessage(message, type = 'info') {
                     translation = getTranslationValue(dictValue, options.useShortenTerms, key);
                   }
                   
-                  // easysbc 只展示中文翻译，不显示来源前缀
-                  // easysbc 不支持格式3，回退到格式0（中文（英文））
-                  const displayFormat = evolutionFormat === 3 ? 0 : evolutionFormat;
-                  switch (displayFormat) {
-                    case 0: // 中文（英文）
-                      span.textContent = `${translation || key} (${key})${numberSuffix}`;
-                      break;
-                    case 1: // 中文（只显示中文翻译，不显示来源）
-                      span.textContent = `${translation || key}${numberSuffix}`;
-                      break;
-                    case 2: // 英文
-                      span.textContent = key + numberSuffix;
-                      break;
-                  }
+                  // 正向翻译统一按进化格式输出，来源取自字典 source 字段
+                  span.textContent = formatEvoDisplay(translation, key, getSourceValue(dictValue), numberSuffix);
                   translated = true;
                   break;
                 }
@@ -10471,42 +10559,81 @@ function showMessage(message, type = 'info') {
                   const dictValue = dict[key];
                   const translation = getTranslationValue(dictValue, options.useShortenTerms, key);
                   const source = getSourceValue(dictValue);
-                  // easysbc 不支持格式3，回退到格式0（中文（英文））
-                  const displayFormat = evolutionFormat === 3 ? 0 : evolutionFormat;
-                  switch (displayFormat) {
-                    case 0: // 中文（英文）
-                      p.textContent = `${translation || key} (${key})${numberSuffix}`;
-                      break;
-                    case 1: // 中文（只显示中文翻译，不显示来源）
-                      p.textContent = `${translation || key}${numberSuffix}`;
-                      break;
-                    case 2: // 英文
-                      p.textContent = key + numberSuffix;
-                      break;
-                  }
+                  // 正向翻译统一按进化格式输出，来源取自字典 source 字段
+                  p.textContent = formatEvoDisplay(translation, key, source, numberSuffix);
                   translated = true;
                   break;
                 }
                 // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
-                  let reverseResult = reverseLookupEvolution(dict, nameText, null, null, options);
-                  if (!reverseResult) {
-                    reverseResult = reverseLookupEvolution(dict, chineseText, null, null, options);
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, baseText, null, null, options, suffix);
+                  if (formatted) {
+                    h2.textContent = formatted;
+                    translated = true;
                   }
-                  if (reverseResult) {
-                    // easysbc 不支持格式3，回退到格式0（中文（英文））
-                    const displayFormat = evolutionFormat === 3 ? 0 : evolutionFormat;
-                    switch (displayFormat) {
-                      case 0: // 中文（英文）
-                        p.textContent = `${reverseResult.translation} (${reverseResult.key})${numberSuffix}`;
-                        break;
-                      case 1: // 中文（只显示中文翻译，不显示来源）
-                        p.textContent = `${reverseResult.translation}${numberSuffix}`;
-                        break;
-                      case 2: // 英文
-                        p.textContent = reverseResult.key + numberSuffix;
-                        break;
-                    }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, baseText, futggId, 'futgg_id', options, suffix);
+                  if (formatted) {
+                    h2.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, baseText, null, null, options, suffix);
+                  if (formatted) {
+                    textDiv.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, text, null, null, options);
+                  if (formatted) {
+                    textNode.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, baseText, futggId, 'futgg_id', options, suffix);
+                  if (formatted) {
+                    h2.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, nameText, null, null, options, numberSuffix);
+                  if (formatted) {
+                    p.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, nameText, null, null, options, numberSuffix);
+                  if (formatted) {
+                    h2.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, nameText, null, null, options, numberSuffix);
+                  if (formatted) {
+                    span.textContent = formatted;
+                    translated = true;
+                  }
+                }
+                // 反向查找：页面文本已是中文（官网中文页或其他插件抢先翻译）时，反查英文 key + 来源再按格式输出
+                if (!translated) {
+                  const formatted = reverseLookupAndFormat(dict, nameText, null, null, options, numberSuffix);
+                  if (formatted) {
+                    p.textContent = formatted;
                     translated = true;
                   }
                 }
@@ -11208,9 +11335,9 @@ function showMessage(message, type = 'info') {
           evolutionDictionary = dictionaries.evolutions;
           extraDictionaries.push(evolutionDictionary);
         }
-        // futgg evolutions 页面需要始终包含 evolutionDictionary，用于特殊处理
-        const isFutggEvolutionsPage = window.location.href === 'https://www.fut.gg/evolutions/' ||
-                                     window.location.href.includes('fut.gg/evolutions');
+        // futgg evolutions 页面需要始终包含 evolutionDictionary，用于特殊处理（兼容 /zh-cn/ 前缀）
+        const futggPath = window.location.pathname.replace(/^\/[a-z]{2}(-[a-z]{2})?(?=\/|$)/, '');
+        const isFutggEvolutionsPage = futggPath.startsWith('/evolutions');
         if (isFutggEvolutionsPage && !evolutionDictionary) {
           evolutionDictionary = dictionaries.evolutions;
         }

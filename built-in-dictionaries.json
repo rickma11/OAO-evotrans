@@ -626,6 +626,10 @@
     "Champion International Icon": {
       "webpagedata": "国际超级巨星",
       "timestamp": 1795731131242
+    },
+    "Festival of Football ICON": {
+      "webpagedata": "足球庆典传奇",
+      "timestamp": 1796287203137
     }
   },
   "sixStat": {
@@ -3645,6 +3649,16 @@
     "Streamlined Solver": {
       "webpagedata": "SBC积分解决方案",
       "timestamp": 1796195398491
+    },
+    "OAO_Season_Level": {
+      "webpagedata": "第{1}赛季 第{2}级",
+      "shorten": "第{1}赛季 第{2}级",
+      "timestamp": 1796203800308
+    },
+    "OAO_Champs_Tokens": {
+      "webpagedata": "{1} 周赛代币",
+      "shorten": "{1} 周赛代币",
+      "timestamp": 1796203812628
     }
   },
   "easysbc": {
