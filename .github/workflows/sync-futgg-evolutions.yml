@@ -1,0 +1,137 @@
+name: Sync fut.gg evolutions (dictionary)
+
+# 从 fut.gg 抓取进化词条，增量补进 evolutions1.json，并直接推送到 Gitee master。
+#
+# 数据源：
+#   进化清单  r2.fut.gg/{ver}/manifest.json → {key}.v1.{hash}.json
+#   官方中文  www.fut.gg/api/localization/{ver}/labels/zh-cn/
+# 按 eaId 关联，产出 id + 英文名 + 中文名三件套。
+#
+# 写入口径（与本地脚本一致）：
+#   · 已录入条目（英文名或 futgg_id 命中）一律不动，不覆盖已有译文
+#   · 未录入条目追加新条目：name / CN / futgg_id / source="fut.gg"
+#   · fut.gg 无中文时 CN 留空，插件端自动回退显示英文名
+#   · 幂等：无新增则不产生 commit
+#
+# ⚠️ 为何直接推 Gitee 而非提交到本仓库：
+#   本仓库的 sync-from-gitee.yml 是「Gitee → GitHub」单向镜像，每 5 小时会把
+#   evolutions1.json 从 Gitee 覆盖到 GitHub。若把词典改动提交到本仓库，
+#   会被下次镜像覆盖回去，形成循环。故本工作流用 Gitee PAT 直推 Gitee master，
+#   由镜像工作流负责把结果同步回 GitHub / jsDelivr。
+#
+# 触发：仅 workflow_dispatch（由 cron-job.org 定时 POST 触发，或手动触发）。
+#   调度不在本文件内（禁用 GitHub 原生 schedule，与 fetch-fc27 数据管线同口径），
+#   避免 native schedule runner 排队延迟与第三方重复跑。
+#
+# cron-job.org 配置：
+#   POST https://api.github.com/repos/rickma11/OAO-evotrans/actions/workflows/sync-futgg-evolutions.yml/dispatches
+#   body: {"ref":"main"}
+#   Header: Authorization: Bearer <PAT>   （PAT 需 Actions:write）
+#   时区 Asia/Shanghai，建议每日 04:30
+#
+# 依赖仓库 Secret：
+#   GITEE_TOKEN  Gitee 私人令牌（需 projects 读 + repos 写权限）
+#     获取：Gitee → 设置 → 私人令牌 → 勾选 projects(read) / repos(write)
+#
+# 网络：fut.gg 对 GitHub runner（AWS 机房 IP）放行，CI 直连即可；
+#   本机跑请设 FUTGG_PROXY=http://127.0.0.1:7890（脚本会自动判定 CI 直连）。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-futgg-evolutions
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+      # CI 环境强制直连（本机才走 Clash 代理）
+      FUTGG_PROXY: ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check Gitee token
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo "ERROR: 缺少 Secret GITEE_TOKEN，无法推送 Gitee。"
+            exit 1
+          fi
+
+      # 从 Gitee 拉最新词典作为基准（本地副本可能落后，见 2026-12-03 记录）
+      - name: Fetch dictionary from Gitee
+        run: |
+          set -uo pipefail
+          curl -fsSL --max-time 60 \
+            "https://gitee.com/rickma11/OAO-evotrans/raw/master/evolutions1.json" \
+            -o evolutions1.json
+          if [ ! -s evolutions1.json ]; then
+            echo "ERROR: 从 Gitee 拉取 evolutions1.json 失败"
+            exit 1
+          fi
+          echo "基准词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
+
+      - name: Sync fut.gg evolutions
+        run: |
+          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
+
+      - name: Detect changes
+        id: check
+        run: |
+          if git diff --quiet -- evolutions1.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "无新增进化词条，无需推送。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- evolutions1.json
+            git diff -- evolutions1.json | tail -n 80
+          fi
+
+      # 直推 Gitee master（镜像工作流随后会把词典同步回 GitHub / jsDelivr）
+      - name: Push to Gitee
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -uo pipefail
+          git config user.name "我要欧啊欧"
+          git config user.email "rickma11@users.noreply.gitee.com"
+          git remote add gitee "https://rickma11:${GITEE_TOKEN}@gitee.com/rickma11/OAO-evotrans.git"
+          git fetch gitee master
+          # 以远端最新 master 为基线，把本次生成的词典内容放上去。
+          # 不在本仓库提交——本仓库的镜像工作流会把 Gitee 覆盖回 GitHub，
+          # 在这里提交会被覆盖回去。改动只经 gitee remote 直推 master。
+          git show gitee/master:evolutions1.json > evolutions1.json
+          # 用远端最新词典重跑一次同步（幂等；基准已是最新，不会重复新增）
+          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
+          git add evolutions1.json
+          if git diff --cached --quiet; then
+            echo "远端已是最新，无需推送。"
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "chore(词典): 自动同步 fut.gg 进化词条"
+          git push gitee HEAD:master
+          echo "已推送 Gitee master"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### fut.gg 进化词典同步"
+            echo ""
+            echo "- 变更: ${{ steps.check.outputs.changed || 'n/a' }}"
+            echo "- 时间: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          } >> "$GITHUB_STEP_SUMMARY"
