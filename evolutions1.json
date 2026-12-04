@@ -5247,8 +5247,8 @@
   {
     "name": "HOF Maestro",
     "CN": "名人堂大师",
-    "timestamp": 1796288121394,
-    "source": "收藏馆代币"
+    "timestamp": 1796303771707,
+    "source": "500收藏馆代币"
   },
   {
     "name": "Viking Row",
@@ -5265,8 +5265,8 @@
   {
     "name": "HOF Talisman",
     "CN": "名人堂核心",
-    "timestamp": 1796289960426,
-    "source": "收藏馆代币",
+    "timestamp": 1796303757573,
+    "source": "500收藏馆代币",
     "futgg_id": "2714"
   },
   {
@@ -5311,49 +5311,49 @@
   {
     "name": "HOF Shield",
     "CN": "名人堂之盾",
-    "timestamp": 1796289521782,
-    "source": "名人堂代币"
+    "timestamp": 1796303787507,
+    "source": "500收藏馆代币"
   },
   {
-    "name": "Season 3 Badge [SP 27]",
-    "CN": "第 3 赛季徽章 [SP 27]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Season 3 Badge",
+    "CN": "第 3 赛季徽章",
+    "timestamp": 1796303715095,
+    "source": "通行证",
     "futgg_id": "2715"
   },
   {
-    "name": "Viking Row [SP+ 5]",
-    "CN": "维京划船 [SP+ 5]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Viking Row",
+    "CN": "维京划船",
+    "timestamp": 1796303722759,
+    "source": "高级通行证",
     "futgg_id": "2716"
   },
   {
-    "name": "Quiet Genius [SP+ 24]",
-    "CN": "低调天才 [SP+ 24]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Quiet Genius",
+    "CN": "低调天才",
+    "timestamp": 1796303704289,
+    "source": "高级通行证",
     "futgg_id": "2718"
   },
   {
-    "name": "Gamechanger+ [SP 28]",
-    "CN": "颠覆者+ [SP 28]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Gamechanger+",
+    "CN": "颠覆者+",
+    "timestamp": 1796303730608,
+    "source": "通行证",
     "futgg_id": "2719"
   },
   {
-    "name": "Mohawk Magic [SP 16]",
-    "CN": "莫西干魔法 [SP 16]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Mohawk Magic",
+    "CN": "莫西干魔法",
+    "timestamp": 1796303738337,
+    "source": "通行证",
     "futgg_id": "2721"
   },
   {
-    "name": "Heavyweight Finisher [SP 7]",
-    "CN": "重量级终结者 [SP 7]",
-    "timestamp": 1796292348248,
-    "source": "fut.gg",
+    "name": "Heavyweight Finisher",
+    "CN": "重量级终结者",
+    "timestamp": 1796303749704,
+    "source": "通行证",
     "futgg_id": "2722"
   }
 ]
