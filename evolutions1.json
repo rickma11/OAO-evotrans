@@ -5355,5 +5355,26 @@
     "timestamp": 1796303749704,
     "source": "通行证",
     "futgg_id": "2722"
+  },
+  {
+    "name": "La Pausa",
+    "CN": "La Pausa",
+    "timestamp": 1796407558767,
+    "source": "fut.gg",
+    "futgg_id": "2730"
+  },
+  {
+    "name": "Kop Captain",
+    "CN": "Kop 队长",
+    "timestamp": 1796407558767,
+    "source": "fut.gg",
+    "futgg_id": "2731"
+  },
+  {
+    "name": "PL Barclaysmen: Still Got It",
+    "CN": "",
+    "timestamp": 1796407558767,
+    "source": "fut.gg",
+    "futgg_id": "2732"
   }
 ]
