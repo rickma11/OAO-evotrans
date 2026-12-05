@@ -5358,23 +5358,23 @@
   },
   {
     "name": "La Pausa",
-    "CN": "La Pausa",
-    "timestamp": 1796407558767,
-    "source": "fut.gg",
+    "CN": "节奏停顿",
+    "timestamp": 1796416244711,
+    "source": "进化",
     "futgg_id": "2730"
   },
   {
     "name": "Kop Captain",
     "CN": "Kop 队长",
-    "timestamp": 1796407558767,
-    "source": "fut.gg",
+    "timestamp": 1796416250565,
+    "source": "进化",
     "futgg_id": "2731"
   },
   {
     "name": "PL Barclaysmen: Still Got It",
-    "CN": "",
-    "timestamp": 1796407558767,
-    "source": "fut.gg",
+    "CN": "英超 Barclaysmen：宝刀未老",
+    "timestamp": 1796416334653,
+    "source": "任务",
     "futgg_id": "2732"
   }
 ]
