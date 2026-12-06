@@ -1,14 +1,17 @@
 {
-  "version": "27.0.4.1",
+  "version": "27.0.4.2",
   "loader_version": "27.0.4",
   "bundles": [
     {
       "id": "oao-translate",
-      "version": "27.0.4.1",
+      "version": "27.0.4.2",
       "enabled": true,
-      "release_date": "2026-12-02",
+      "release_date": "2026-12-06",
       "update_notes": [
-        "支持fut.gg中文格式，中文进化名字增加来源、英文"
+        "修复来源中英/来源中文格式下进化名不显示中文",
+        "修复通行证进化来源不显示等级（如通行证16级）",
+        "修复未填 futgg_id 的进化在中文页反查时不显示来源",
+        "修复【来源】中文格式下无 futgg_id 的进化名不显示来源"
       ],
       "codeUrls": [
         "https://gitee.com/rickma11/OAO-evotrans/raw/master/remote-loader/oao-bundle.js",

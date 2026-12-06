@@ -4002,8 +4002,12 @@ function showMessage(message, type = 'info') {
     } else if (dictValue && typeof dictValue === 'object') {
       raw = dictValue.source || '';
     }
-    // 字典无 source 时，从页面 [SP+ N]/[SP N]/[Store] 后缀自动生成来源；旧条目有 source 则优先（零变化）
-    return raw || deriveSourceFromSuffix(suffix);
+    // 字典无 source 时，从页面 [SP+ N]/[SP N]/[Store] 后缀自动生成来源；
+    // 字典 source 仅写通用「通行证 / 高级通行证」时，仍用页面后缀补出等级（如「通行证16级」）；
+    // 已是精确值（如「通行证25级」「高级通行证28级」）或商城包等其它来源则保持原样（零变化）。
+    const derived = deriveSourceFromSuffix(suffix);
+    const genericPass = /^(通行证|高级通行证|普通通行证)$/.test(raw);
+    return (derived && (!raw || genericPass)) ? derived : raw;
   }
 
   function checkIfNeedsReprocess(text, format) {
@@ -6777,7 +6781,7 @@ function showMessage(message, type = 'info') {
                       break;
                     }
                     // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                       const reverseResult = reverseLookupEvolution(dict, baseText, null, null, options);
                       if (reverseResult) {
                         // console.log(`[OAO][同名ID追踪][FUTGG] 反向查找匹配成功 | 页面文本:${baseText} | 英文key:${reverseResult.key}`);
@@ -6846,13 +6850,13 @@ function showMessage(message, type = 'info') {
                       h2.textContent = `${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                       break;
                     case 1: // 来源中文
-                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${evoDisplaySuffix(suffix)}`;
+                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key}${evoDisplaySuffix(suffix)}`;
                       break;
                     case 2: // 英文
                       h2.textContent = evoDisplayKey(found.key) + evoDisplaySuffix(suffix);
                       break;
                     case 3: // 【来源】中文（英文）
-                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
+                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                       break;
                   }
                   translated = true;
@@ -7043,13 +7047,13 @@ function showMessage(message, type = 'info') {
                           h2.textContent = `${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                           break;
                         case 1: // 来源中文
-                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${evoDisplaySuffix(suffix)}`;
+                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key}${evoDisplaySuffix(suffix)}`;
                           break;
                         case 2: // 英文
                           h2.textContent = evoDisplayKey(found.key) + evoDisplaySuffix(suffix);
                           break;
                         case 3: // 【来源】中文（英文）
-                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
+                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                           break;
                       }
                       translated = true;
@@ -7145,7 +7149,7 @@ function showMessage(message, type = 'info') {
                       break;
                     }
                     // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                       const reverseResult = reverseLookupEvolution(dict, baseText, futggId, 'futgg_id', options);
                       if (reverseResult) {
                         // console.log(`[OAO][同名ID追踪][FUTGG] 反向查找匹配成功 | 页面ID:${futggId} | 页面文本:${baseText} | 英文key:${reverseResult.key}`);
@@ -7154,13 +7158,13 @@ function showMessage(message, type = 'info') {
                             h2.textContent = `${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
                             break;
                           case 1: // 来源中文
-                            h2.textContent = `${reverseResult.translation}${evoDisplaySuffix(suffix)}`;
+                            h2.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation}${evoDisplaySuffix(suffix)}`;
                             break;
                           case 2: // 英文
                             h2.textContent = evoDisplayKey(reverseResult.key) + evoDisplaySuffix(suffix);
                             break;
                           case 3: // 【来源】中文（英文）
-                            h2.textContent = `${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
+                            h2.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
                             break;
                         }
                         translated = true;
@@ -7461,7 +7465,7 @@ function showMessage(message, type = 'info') {
                     break;
                   }
                   // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                  if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                  if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                     const reverseResult = reverseLookupEvolution(dict, baseText, null, null, options);
                     if (reverseResult) {
                       const isRevFromEvolutionDict = options.evolutionDictionary && dict === options.evolutionDictionary;
@@ -7560,7 +7564,7 @@ function showMessage(message, type = 'info') {
                     break;
                   }
                   // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                  if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                  if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                     const reverseResult = reverseLookupEvolution(dict, baseText, null, null, options);
                     if (reverseResult) {
                       // console.log(`[OAO][同名ID追踪][FUTGG] 反向查找匹配成功 | 页面文本:${baseText} | 英文key:${reverseResult.key}`);
@@ -7702,7 +7706,7 @@ function showMessage(message, type = 'info') {
                       break;
                     }
                     // 反向查找：仅当页面文本包含中文时才执行（处理其他插件抢先翻译的情况）
-                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                       const reverseResult = reverseLookupEvolution(dict, text, null, null, options);
                       if (reverseResult) {
                         // console.log(`[OAO][同名ID追踪][FUTGG] 反向查找匹配成功 | 页面文本:${text} | 英文key:${reverseResult.key}`);
@@ -8242,13 +8246,13 @@ function showMessage(message, type = 'info') {
                       h2.textContent = `${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                       break;
                     case 1:
-                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${evoDisplaySuffix(suffix)}`;
+                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key}${evoDisplaySuffix(suffix)}`;
                       break;
                     case 2:
                       h2.textContent = evoDisplayKey(found.key) + evoDisplaySuffix(suffix);
                       break;
                     case 3:
-                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
+                      h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                       break;
                   }
                   translated = true;
@@ -8414,13 +8418,13 @@ function showMessage(message, type = 'info') {
                           h2.textContent = `${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                           break;
                         case 1:
-                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${evoDisplaySuffix(suffix)}`;
+                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key}${evoDisplaySuffix(suffix)}`;
                           break;
                         case 2:
                           h2.textContent = evoDisplayKey(found.key) + evoDisplaySuffix(suffix);
                           break;
                         case 3:
-                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
+                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || found.key)}${translation || found.key} (${evoDisplayKey(found.key)})${evoDisplaySuffix(suffix)}`;
                           break;
                       }
                       translated = true;
@@ -8440,7 +8444,7 @@ function showMessage(message, type = 'info') {
                           h2.textContent = `${translation || key} (${evoDisplayKey(key)})${evoDisplaySuffix(suffix)}`;
                           break;
                         case 1:
-                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || key)}${evoDisplaySuffix(suffix)}`;
+                          h2.textContent = `${buildEvoSourcePrefix(getSourceValue(dictValue, suffix), translation || key)}${translation || key}${evoDisplaySuffix(suffix)}`;
                           break;
                         case 2:
                           h2.textContent = evoDisplayKey(key) + evoDisplaySuffix(suffix);
@@ -8449,7 +8453,7 @@ function showMessage(message, type = 'info') {
                       translated = true;
                       break;
                     }
-                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 2 || evolutionFormat === 3)) {
+                    if (!translated && (evolutionFormat === 0 || evolutionFormat === 1 || evolutionFormat === 2 || evolutionFormat === 3)) {
                       const reverseResult = reverseLookupEvolution(dict, baseText, futggId, 'futgg_id', options);
                       if (reverseResult) {
                         switch (evolutionFormat) {
@@ -8457,13 +8461,13 @@ function showMessage(message, type = 'info') {
                             h2.textContent = `${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
                             break;
                           case 1:
-                            h2.textContent = `${reverseResult.translation}${evoDisplaySuffix(suffix)}`;
+                            h2.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation}${evoDisplaySuffix(suffix)}`;
                             break;
                           case 2:
                             h2.textContent = evoDisplayKey(reverseResult.key) + evoDisplaySuffix(suffix);
                             break;
                           case 3:
-                            h2.textContent = `${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
+                            h2.textContent = `${reverseResult.source ? '【' + reverseResult.source + '】' : ''}${reverseResult.translation} (${evoDisplayKey(reverseResult.key)})${evoDisplaySuffix(suffix)}`;
                             break;
                         }
                         translated = true;

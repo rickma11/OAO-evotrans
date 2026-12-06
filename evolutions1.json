@@ -4200,20 +4200,23 @@
   {
     "name": "Intro to Repeatable Evolutions",
     "CN": "可重复进化入门",
-    "timestamp": 1789580173408,
-    "source": "进化"
+    "timestamp": 1796532821272,
+    "source": "进化",
+    "futgg_id": "2492"
   },
   {
     "name": "Intro to Evolutions",
     "CN": "进化入门",
-    "timestamp": 1789580193629,
-    "source": "进化"
+    "timestamp": 1796532847048,
+    "source": "进化",
+    "futgg_id": "2491"
   },
   {
     "name": "Intro to Training Camp EVOs",
     "CN": "训练营进化入门",
-    "timestamp": 1789580242901,
-    "source": "训练营"
+    "timestamp": 1796532837240,
+    "source": "训练营",
+    "futgg_id": "2490"
   },
   {
     "name": "Repeat Delivery",
@@ -4224,8 +4227,9 @@
   {
     "name": "Intro to Pathway Evolutions",
     "CN": "路线进化入门",
-    "timestamp": 1789650646993,
-    "source": "路线"
+    "timestamp": 1796532859080,
+    "source": "路线",
+    "futgg_id": "2488"
   },
   {
     "name": "Midfield Polish [SP+ 1]",
@@ -4468,8 +4472,9 @@
   {
     "name": "Batigol Precision",
     "CN": "Batigol 精准",
-    "timestamp": 1792159291113,
-    "source": "进化"
+    "timestamp": 1796531777335,
+    "source": "进化",
+    "futgg_id": "2624"
   },
   {
     "name": "Future Stars Academy I",
@@ -4633,16 +4638,18 @@
   {
     "name": "Corridor Control [SP+ 5]",
     "CN": "掌控走廊",
-    "timestamp": 1792668263632,
+    "timestamp": 1796531930118,
     "source": "高级通行证5级",
-    "futbin_id": "112"
+    "futbin_id": "112",
+    "futgg_id": "2615"
   },
   {
     "name": "Glue or Genius [SP 28]",
     "CN": "粘合剂或天才",
-    "timestamp": 1792668284383,
+    "timestamp": 1796531959060,
     "source": "通行证28级",
-    "futbin_id": "108"
+    "futbin_id": "108",
+    "futgg_id": "2611"
   },
   {
     "name": "Channel Surfer [SP 11]",
@@ -4668,22 +4675,25 @@
   {
     "name": "Flank Masterclass [SP+ 22]",
     "CN": "侧翼大师班",
-    "timestamp": 1792668349431,
+    "timestamp": 1796531974983,
     "source": "高级通行证22级",
-    "futbin_id": "104"
+    "futbin_id": "104",
+    "futgg_id": "2607"
   },
   {
     "name": "Midfield Roundabout [SP+ 26]",
     "CN": "中场环岛",
-    "timestamp": 1792668338597,
+    "timestamp": 1796531987860,
     "source": "高级通行证26级",
-    "futbin_id": "102"
+    "futbin_id": "102",
+    "futgg_id": "2605"
   },
   {
     "name": "Composed Stopper",
     "CN": "冷静拦截者",
-    "timestamp": 1792663053773,
-    "source": "125周赛代币"
+    "timestamp": 1796531796494,
+    "source": "125周赛代币",
+    "futgg_id": "2606"
   },
   {
     "name": "Season 2 Badge [SP 27]",
@@ -4912,8 +4922,9 @@
   {
     "name": "Clinical or Technical? [SP+ 28]",
     "CN": "射术还是技术?",
-    "timestamp": 1794466977951,
-    "source": "高级通行证28级"
+    "timestamp": 1796531890309,
+    "source": "高级通行证28级",
+    "futgg_id": "2620"
   },
   {
     "name": "Streets Won't Forget",
@@ -4984,8 +4995,9 @@
   {
     "name": "Zero to Sixty",
     "CN": "零百加速",
-    "timestamp": 1795243064431,
-    "source": "雷霆出击每日参赛完美主义者任务"
+    "timestamp": 1796531861966,
+    "source": "雷霆出击每日参赛完美主义者任务",
+    "futgg_id": "2675"
   },
   {
     "name": "Full Overload",
@@ -5032,14 +5044,16 @@
   {
     "name": "Pocket Watcher",
     "CN": "空当观察者",
-    "timestamp": 1795213202621,
-    "source": "300雷霆代币"
+    "timestamp": 1796531654385,
+    "source": "300雷霆代币",
+    "futgg_id": "2683"
   },
   {
     "name": "Cutting Edge",
     "CN": "致命锋芒",
-    "timestamp": 1795213509815,
-    "source": "600雷霆代币"
+    "timestamp": 1796531638105,
+    "source": "600雷霆代币",
+    "futgg_id": "2677"
   },
   {
     "name": "Field General",
@@ -5092,8 +5106,9 @@
   {
     "name": "Struck by Lightning",
     "CN": "雷霆一击",
-    "timestamp": 1795814045174,
-    "source": "训练营"
+    "timestamp": 1796532349074,
+    "source": "训练营",
+    "futgg_id": "2696"
   },
   {
     "name": "Galvanic Wing",
@@ -5291,21 +5306,22 @@
   {
     "name": "Cold Tuesday Night",
     "CN": "寒冷的周二夜晚",
-    "timestamp": 1796288384127,
-    "source": "500英超代币"
+    "timestamp": 1796528911260,
+    "source": "500收藏馆代币",
+    "futgg_id": "2724"
   },
   {
     "name": "Grafter",
     "CN": "球场工兵",
-    "timestamp": 1796289980213,
-    "source": "500英超代币",
+    "timestamp": 1796528852965,
+    "source": "500收藏馆代币",
     "futgg_id": "2725"
   },
   {
     "name": "Get It in the Mixer",
     "CN": "吊入禁区",
-    "timestamp": 1796290002238,
-    "source": "500英超代币",
+    "timestamp": 1796528860524,
+    "source": "500收藏馆代币",
     "futgg_id": "2726"
   },
   {
@@ -5359,8 +5375,8 @@
   {
     "name": "La Pausa",
     "CN": "节奏停顿",
-    "timestamp": 1796416244711,
-    "source": "进化",
+    "timestamp": 1796529362404,
+    "source": "俱乐部成员",
     "futgg_id": "2730"
   },
   {
@@ -5373,8 +5389,8 @@
   {
     "name": "PL Barclaysmen: Still Got It",
     "CN": "英超 Barclaysmen：宝刀未老",
-    "timestamp": 1796416334653,
-    "source": "任务",
+    "timestamp": 1796528646272,
+    "source": "英超层级任务",
     "futgg_id": "2732"
   },
   {
@@ -5411,5 +5427,41 @@
     "timestamp": 1796503205654,
     "source": "装饰",
     "futgg_id": "2738"
+  },
+  {
+    "name": "Tiki Taka+",
+    "CN": "Tiki Taka+",
+    "timestamp": 1796534259226,
+    "source": "终极试炼5",
+    "futbin_id": "259",
+    "futgg_id": "2733"
+  },
+  {
+    "name": "Cold Tuesday Night",
+    "CN": "寒冷的周二夜晚",
+    "timestamp": 1796530708187,
+    "source": "500英超代币",
+    "futgg_id": "2728"
+  },
+  {
+    "name": "Get It in the Mixer",
+    "CN": "吊入禁区",
+    "timestamp": 1796529122152,
+    "source": "500英超代币",
+    "futgg_id": "2727"
+  },
+  {
+    "name": "Grafter",
+    "CN": "球场工兵",
+    "timestamp": 1796529114865,
+    "source": "500英超代币",
+    "futgg_id": "2729"
+  },
+  {
+    "name": "rapid",
+    "CN": "灵动迅捷+",
+    "timestamp": 1796529425343,
+    "source": "高级通行证",
+    "futgg_id": "2717"
   }
 ]
