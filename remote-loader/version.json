@@ -1,12 +1,12 @@
 {
-  "version": "27.0.4.2",
+  "version": "27.0.4.3",
   "loader_version": "27.0.4",
   "bundles": [
     {
       "id": "oao-translate",
-      "version": "27.0.4.2",
+      "version": "27.0.4.3",
       "enabled": true,
-      "release_date": "2026-12-06",
+      "release_date": "2026-12-07",
       "update_notes": [
         "修复来源中英/来源中文格式下进化名不显示中文",
         "修复通行证进化来源不显示等级（如通行证16级）",
