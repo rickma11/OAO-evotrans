@@ -35,8 +35,16 @@ sync_futgg_evolutions.py —— 从 fut.gg 抓取进化词条，增量录入 OAO
         name     = fut.gg 英文名
         CN       = fut.gg 官方中文；无中文则留空（插件端自动回退显示英文名）
         futgg_id = fut.gg 进化 id
-        source   = "fut.gg"
+        source   = ""（留空，由用户自行填写）
     · 已有条目绝不覆盖已有译文。
+
+两个附加产物
+    1. futgg-evo-alias.json —— 「fut.gg 官方中文名 → 进化 id」对照表。
+       原因：fut.gg 中文页显示的是官方中文（如「苦干者」），词典里存的是用户自己的
+       译文（如「球场工兵」），插件靠字面匹配必然失配 → 卡片上的进化名不翻译。
+       这张表把中文名换成进化 id，插件即可按 id 精确命中词典条目（译文 + 来源）。
+    2. 已有条目的 futgg_id 回填（只补 id，不动 CN / source / timestamp）。
+       没有 id 的条目无法参与按 id 精确匹配，回填后按 id 命中才成为可能。
 
 退出码
     0 = 成功（含「无需新增」的情况）
@@ -46,6 +54,7 @@ sync_futgg_evolutions.py —— 从 fut.gg 抓取进化词条，增量录入 OAO
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -181,6 +190,11 @@ def norm_name(s):
     return " ".join(str(s).split()).lower()
 
 
+def strip_evo_suffix(s):
+    """去掉末尾的 [SP+ 28] / [Store] 这类后缀，得到裸中文名。"""
+    return re.sub(r"\s*\[[^\]]+\]$", "", str(s or "")).strip()
+
+
 def load_dict(path):
     with open(path, "rb") as f:
         raw = f.read().decode("utf-8-sig")
@@ -250,7 +264,7 @@ def diff_dict(dict_data, evolutions, zh_map, name_to_id):
             "name": ename,
             "CN": zh,
             "timestamp": int(time.time() * 1000),
-            "source": "fut.gg",
+            "source": "",
             "futgg_id": str(eid),
         })
         have_names.add(norm_name(ename))
@@ -269,15 +283,129 @@ def diff_dict(dict_data, evolutions, zh_map, name_to_id):
     return new_entries, stats
 
 
-def apply_to_file(dict_path, new_entries):
-    """把新增条目写入词典文件（先写临时文件再替换，避免半写入）。"""
-    data = load_dict(dict_path)
-    before = len(data)
-    data.extend(new_entries)
+def build_alias_table(evolutions, zh_map):
+    """生成「fut.gg 官方中文名 → 进化 id」对照表。
+
+    结构：{"苦干者": [{"id": 2729, "eaId": 2928, "en": "Grafter"}], ...}
+
+    · 键用官方中文名；同时补一份去掉 [SP+ 28] 后缀的裸名键（页面剥后缀后匹配）。
+    · 值是候选数组：同名进化会出现在多个 id 下（插件按顺序试 id，命中即用）。
+    """
+    alias = {}
+    for e in evolutions:
+        eid = e.get("id")
+        eaid = str(e.get("eaId") or "")
+        en = (e.get("name") or "").strip()
+        zh = zh_map.get(eaid, "")
+        if not zh or eid is None:
+            continue
+        item = {"id": eid, "eaId": eaid, "en": en}
+        for key in (zh, strip_evo_suffix(zh)):
+            if not key:
+                continue
+            bucket = alias.setdefault(key, [])
+            if not any(x["id"] == eid for x in bucket):
+                bucket.append(item)
+    return alias
+
+
+def backfill_futgg_ids(dict_data, evolutions, zh_map):
+    """给已有条目回填 futgg_id（只补 id，绝不动 CN / source / timestamp）。
+
+    判定顺序（依次尝试，命中即停）：
+      1. 英文名在 fut.gg 只有一条              → 直接用
+      2. 同名多条，但只有一条带官方中文        → 用它（中文页只渲染带中文的那条）
+      3. 同名多条，官方中文与本条 CN 完全一致  → 用它
+      4. 同名多条，带中文的候选官方中文彼此相同 → 取 id 最小的一条
+    仍无法判定 → 跳过（留给人工），并记录到 details。
+    """
+    by_en = {}
+    for e in evolutions:
+        en = (e.get("name") or "").strip()
+        if en and e.get("id") is not None:
+            by_en.setdefault(en, []).append(e)
+
+    stats = {"filled": 0, "no_candidate": 0, "ambiguous": 0}
+    details = []
+    for item in dict_data:
+        if item.get("futgg_id"):
+            continue
+        en = (item.get("name") or "").strip()
+        cn = (item.get("CN") or "").strip()
+        cands = by_en.get(en, [])
+        if not cands:
+            stats["no_candidate"] += 1
+            continue
+        labeled = [c for c in cands
+                   if zh_map.get(str(c.get("eaId") or ""), "")]
+        pick = None
+        rule = ""
+        if len(cands) == 1:
+            pick, rule = cands[0], "唯一英文名"
+        elif len(labeled) == 1:
+            pick, rule = labeled[0], "唯一带官方中文"
+        else:
+            same = [c for c in labeled
+                    if zh_map.get(str(c.get("eaId") or ""), "") == cn]
+            if len(same) == 1:
+                pick, rule = same[0], "中文消歧"
+            elif labeled and len({zh_map.get(str(c.get("eaId") or ""), "")
+                                   for c in labeled}) == 1:
+                pick, rule = min(labeled, key=lambda c: c["id"]), "同中文取最小 id"
+        if pick is None:
+            stats["ambiguous"] += 1
+            details.append({
+                "name": en, "CN": cn, "action": "跳过-需人工",
+                "candidates": [[c.get("id"), zh_map.get(str(c.get("eaId") or ""), "")]
+                               for c in cands],
+            })
+            continue
+        item["futgg_id"] = str(pick["id"])
+        stats["filled"] += 1
+        details.append({
+            "name": en, "CN": cn, "action": "回填 %s" % pick["id"], "rule": rule,
+            "futgg_zh": zh_map.get(str(pick.get("eaId") or ""), ""),
+        })
+    return stats, details
+
+
+def dump_alias_file(path, alias, ver):
+    """写对照表：UTF-8 无 BOM、2 空格缩进、末尾换行。"""
+    payload = {
+        "ver": ver,
+        "generated_at": int(time.time()),
+        "source": "fut.gg /api/localization/%d/labels/zh-cn/ + r2.fut.gg/%d/all-evolutions"
+                  % (ver, ver),
+        "count": len(alias),
+        "map": {k: alias[k] for k in sorted(alias)},
+    }
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    with open(path, "wb") as f:
+        f.write(text.encode("utf-8"))
+    return len(alias)
+
+
+def save_dict(dict_path, data):
+    """整份词典写盘（先写临时文件再替换，避免半写入）。"""
     tmp = dict_path + ".tmp"
     dump_dict(tmp, data)
     os.replace(tmp, dict_path)
-    return before, len(data)
+    return len(data)
+
+
+def alias_map_unchanged(path, alias):
+    """对照表内容（忽略生成时间）是否与磁盘上的一致——用于保证 CI 幂等。"""
+    if not os.path.isfile(path):
+        return False
+    try:
+        old = load_dict(path)
+    except Exception:
+        return False
+    old_map = old.get("map") if isinstance(old, dict) else None
+    if not isinstance(old_map, dict):
+        return False
+    return json.dumps(old_map, ensure_ascii=False, sort_keys=True) == \
+        json.dumps(alias, ensure_ascii=False, sort_keys=True)
 
 
 # ---------------------------------------------------------------- 主流程
@@ -295,6 +423,10 @@ def main():
                     help="只演算不写入（默认行为，保留此参数仅为兼容习惯写法）")
     ap.add_argument("--proxy", help="强制指定代理，如 http://127.0.0.1:7890")
     ap.add_argument("--no-proxy", action="store_true", help="强制直连")
+    ap.add_argument("--alias-out",
+                    help="对照表输出路径（默认与词典同目录的 futgg-evo-alias.json）")
+    ap.add_argument("--no-alias", action="store_true", help="不生成中文名对照表")
+    ap.add_argument("--no-backfill", action="store_true", help="不给已有条目回填 futgg_id")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
@@ -328,6 +460,15 @@ def main():
 
     new_entries, stats = diff_dict(dict_data, evolutions, zh_map, name_to_id)
 
+    # ---- 中文名对照表（插件按它把官方中文换成进化 id 再命中词典）----
+    alias = {} if args.no_alias else build_alias_table(evolutions, zh_map)
+
+    # ---- 已有条目回填 futgg_id（只补 id，不动译文/来源/时间戳）----
+    bf_stats = {"filled": 0, "no_candidate": 0, "ambiguous": 0}
+    bf_details = []
+    if not args.no_backfill:
+        bf_stats, bf_details = backfill_futgg_ids(dict_data, evolutions, zh_map)
+
     print()
     print("=" * 62)
     print("增量统计")
@@ -338,17 +479,26 @@ def main():
     print("  新增               : %d" % stats["added"])
     print("    ├ 有官方中文     : %d" % stats["added_with_zh"])
     print("    └ 无中文（留空） : %d" % stats["added_blank_cn"])
+    print("  回填 futgg_id      : %d" % bf_stats["filled"])
+    print("    ├ 英文名无候选   : %d" % bf_stats["no_candidate"])
+    print("    └ 需人工判断     : %d" % bf_stats["ambiguous"])
+    print("  中文名对照表       : %d 条" % len(alias))
     print("=" * 62)
 
     if not new_entries:
-        print("无需新增，词典保持不变。")
-        return 0
+        print("无需新增进化词条。")
+    else:
+        print()
+        print("新增条目：")
+        for x in new_entries:
+            print("  [%s] %s" % (x["futgg_id"], x["name"]))
+            print("        CN = %s" % (x["CN"] if x["CN"] else "(空，插件端显示英文名)"))
 
-    print()
-    print("新增条目：")
-    for x in new_entries:
-        print("  [%s] %s" % (x["futgg_id"], x["name"]))
-        print("        CN = %s" % (x["CN"] if x["CN"] else "(空，插件端显示英文名)"))
+    if bf_details:
+        print()
+        print("futgg_id 回填明细（前 40 条）：")
+        for d in bf_details[:40]:
+            print("  %-36s CN=%-14s → %s (%s)" % (d["name"][:36], d["CN"][:14], d["action"], d.get("rule", "")))
 
     if not args.apply:
         print()
@@ -359,11 +509,27 @@ def main():
     print()
     print("[3/3] 写入 %s" % out_path)
     try:
-        before, after = apply_to_file(out_path, new_entries)
+        before = len(dict_data)
+        dict_data.extend(new_entries)
+        after = save_dict(out_path, dict_data)
     except Exception as e:
         print("[错误] 写入失败: %s" % e, file=sys.stderr)
         return 1
     print("      条数 %d → %d" % (before, after))
+
+    if alias:
+        alias_out = args.alias_out or os.path.join(os.path.dirname(os.path.abspath(out_path)),
+                                                   "futgg-evo-alias.json")
+        try:
+            if alias_map_unchanged(alias_out, alias):
+                print("      对照表无变化，保留原文件：%s" % alias_out)
+            else:
+                n = dump_alias_file(alias_out, alias, args.ver)
+                print("      对照表已写入：%s（%d 条）" % (alias_out, n))
+        except Exception as e:
+            print("[错误] 对照表写入失败: %s" % e, file=sys.stderr)
+            return 1
+
     print("完成。")
     return 0
 

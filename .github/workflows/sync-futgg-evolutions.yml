@@ -13,6 +13,15 @@ name: Sync fut.gg evolutions (dictionary)
 #   · fut.gg 无中文时 CN 留空，插件端自动回退显示英文名
 #   · 幂等：无新增则不产生 commit
 #
+# 三个产物（都推到 Gitee master）：
+#   1. evolutions1.json     —— 进化词典（新增词条 + 已有条目的 futgg_id 回填）
+#   2. futgg-evo-alias.json —— 「fut.gg 官方中文名 → 进化 id」对照表。
+#      起因：fut.gg 中文页显示官方中文（如「苦干者」），词典里是用户译文（如「球场工兵」），
+#      插件按字面匹配必然失配 → evo-lab 卡片上的进化名不翻译；对照表把中文名换成 id，
+#      插件即可按 id 精确命中词典条目。插件侧为「兜底增强」，拉不到不影响其它翻译。
+#   3. futgg_id 回填：只补 id，不动 CN / source / timestamp，
+#      规则见 scripts/sync_futgg_evolutions.py 的 backfill_futgg_ids()。
+#
 # ⚠️ 为何直接推 Gitee 而非提交到本仓库：
 #   本仓库的 sync-from-gitee.yml 是「Gitee → GitHub」单向镜像，每 5 小时会把
 #   evolutions1.json 从 Gitee 覆盖到 GitHub。若把词典改动提交到本仓库，
@@ -98,10 +107,14 @@ jobs:
           # 导致没有新增时也去提交推送（2026-12-03 run #2 即此现象）。
           cp evolutions1.json "$RUNNER_TEMP/evolutions1.base.json"
           echo "基准词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
+          # 中文名对照表的基准快照（Gitee 上还没有就按空表算 → 本次视为有变化）
+          curl -fsSL --max-time 60 \
+            "https://gitee.com/rickma11/OAO-evotrans/raw/master/futgg-evo-alias.json" \
+            -o "$RUNNER_TEMP/alias.base.json" || echo '{"map":{}}' > "$RUNNER_TEMP/alias.base.json"
 
       - name: Sync fut.gg evolutions
         run: |
-          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json
+          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json --alias-out futgg-evo-alias.json
 
       # 判定有无新增：与 Gitee 基准快照做「语义比对」（忽略缩进/尾换行差异）
       - name: Detect changes
@@ -117,7 +130,18 @@ jobs:
               new = json.load(f)
           base_names = set(e.get('name') for e in base)
           added = [e.get('name') for e in new if e.get('name') not in base_names]
-          print('changed=' + ('true' if base != new else 'false'))
+          # 对照表也要比对：新进化只影响对照表时，词典可能没变化
+          alias_changed = True
+          try:
+              with open(os.path.join(tmp, 'alias.base.json'), encoding='utf-8') as f:
+                  ab = json.load(f)
+              with open('futgg-evo-alias.json', encoding='utf-8') as f:
+                  an = json.load(f)
+              alias_changed = (ab.get('map') != an.get('map'))
+          except Exception:
+              alias_changed = True
+          print('changed=' + ('true' if (base != new or alias_changed) else 'false'))
+          print('alias_changed=' + ('true' if alias_changed else 'false'))
           print('base_count=' + str(len(base)))
           print('new_count=' + str(len(new)))
           print('added=' + str(len(added)))
@@ -166,17 +190,18 @@ jobs:
             git reset --hard FETCH_HEAD
             cp "$RUNNER_TEMP/gitee_evolutions1.json" evolutions1.json
             # 用最新基准重跑同步（幂等：基准已是最新，不会重复新增）
-            if ! python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json; then
+            if ! python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json --alias-out futgg-evo-alias.json; then
               echo "ERROR: 同步脚本执行失败，中止推送"
               exit 1
             fi
             git add -- evolutions1.json
+            git add -- futgg-evo-alias.json || echo "SKIP add（对照表不存在）: futgg-evo-alias.json"
             if git diff --cached --quiet; then
               echo "远端已是最新，无需推送。"
               exit 0
             fi
             git diff --cached --stat
-            git commit -m "chore(词典): 自动同步 fut.gg 进化词条"
+            git commit -m "chore(词典): 同步 fut.gg 进化词条 + 中文名对照表 + 回填 futgg_id"
             if git push gitee HEAD:master; then
               echo "已推送 Gitee master，词典条数: $(python3 -c "import json;print(len(json.load(open('evolutions1.json'))))")"
               exit 0

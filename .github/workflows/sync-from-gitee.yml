@@ -55,6 +55,7 @@ jobs:
           dl remote-loader/oao-bundle.js        "$GITEE/remote-loader/oao-bundle.js"        required
           dl remote-loader/version.json         "$GITEE/remote-loader/version.json"         required
           dl evolutions1.json                   "$GITEE/evolutions1.json"                   required
+          dl futgg-evo-alias.json               "$GITEE/futgg-evo-alias.json"               required
           dl miniapp-dictionaries.json          "$GITEE/miniapp-dictionaries.json"          required
           dl built-in-dictionaries.json         "$GITEE/built-in-dictionaries.json"         required
           dl playstyle-recommend.json           "$GITEE/playstyle-recommend.json"           required
@@ -76,6 +77,7 @@ jobs:
           git config user.email "actions@github.com"
           # 只暂存本 workflow 管理的文件（不用 -A，避免误 stage 其它改动）
           for f in evolutions.json evolutions1.json built-in-dictionaries.json catch-evo.json \
+                   futgg-evo-alias.json \
                    miniapp-dictionaries.json playstyle-recommend.json \
                    "OAO-FC26 UT模式翻译插件.user.js" \
                    remote-loader/oao-bundle.js remote-loader/version.json \
