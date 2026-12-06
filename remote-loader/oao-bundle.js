@@ -75,6 +75,18 @@
     'https://cdn.jsdelivr.net/gh/rickma11/OAO-evotrans@main/evolutions.json'
   ];
 
+  // fut.gg 官方中文名 → 进化 id 对照表（由 scripts/sync_futgg_evolutions.py 每日生成）
+  // 起因：fut.gg 中文页显示的是官方中文（如「苦干者」），词典里存的是用户自己的译文
+  //       （如「球场工兵」），插件靠字面匹配必然失配 → evo-lab 卡片上的进化名不翻译。
+  // 这张表把中文名换成进化 id，插件即可按 id 精确命中词典条目（译文 + 来源 + 英文名）。
+  // 该文件是「兜底增强」：拉不到时插件行为与现在完全一致（不会更差）。
+  const FUTGG_EVO_ALIAS_URLS = [
+    'https://gitee.com/rickma11/OAO-evotrans/raw/master/futgg-evo-alias.json?inline=true', // 主数据源（Gitee）
+    'https://cdn.jsdelivr.net/gh/rickma11/OAO-evotrans@main/futgg-evo-alias.json', // CDN（同名文件）
+    'https://raw.githubusercontent.com/rickma11/OAO-evotrans/refs/heads/main/futgg-evo-alias.json' // GitHub（同名文件）
+  ];
+  const FUTGG_EVO_ALIAS_STORAGE_KEY = 'oaevo_futgg_alias_cache';
+
   // 给数据源 URL 追加时间戳，绕过 Gitee / jsDelivr 的 CDN 缓存
   // （GM_xmlhttpRequest 的 Cache-Control: no-cache 只能绕开浏览器缓存，绕不过 CDN 边缘缓存）
   function withCacheBust(urls) {
@@ -2963,7 +2975,8 @@ function showTranslationsByCategory(category) {
                     useShortenTerms: USE_SHORTEN_TERMS,
                     showOriginalWithBrackets: SHOW_ORIGINAL_WITH_BRACKETS,
                     extraDictionaries: extraDictionaries,
-                    evolutionDictionary: evolutionDictionary
+                    evolutionDictionary: evolutionDictionary,
+                    futggEvoAlias: futggEvoAliasMap
                   }
                 );
                 // log('info', 'futggTranslator 运行完成');
@@ -3701,6 +3714,9 @@ function showMessage(message, type = 'info') {
 
   let evolutionsLoadPromise = null;
   let builtInDictionariesLoadPromise = null;
+  // fut.gg 官方中文名 → 进化 id 对照表（map 结构：中文名 → [{id, eaId, en}]）
+  let futggEvoAliasMap = null;
+  let futggEvoAliasLoadPromise = null;
 
   // 工具函数
   function normalizeTranslationDictionary(rawDict) {
@@ -4216,6 +4232,59 @@ function showMessage(message, type = 'info') {
     }
     
     return evolutionsLoadPromise;
+  }
+
+  // 加载 fut.gg 官方中文名 → 进化 id 对照表（可选增强，拉不到不影响主功能）
+  async function loadFutggEvoAlias() {
+    if (futggEvoAliasMap) return futggEvoAliasMap;
+    if (!futggEvoAliasLoadPromise) {
+      futggEvoAliasLoadPromise = (async () => {
+        const pickMap = (raw) => {
+          if (!raw || typeof raw !== 'object') return null;
+          const map = (raw.map && typeof raw.map === 'object') ? raw.map : raw;
+          return (map && typeof map === 'object' && Object.keys(map).length) ? map : null;
+        };
+        try {
+          const cachedEntry = getStorageValue(FUTGG_EVO_ALIAS_STORAGE_KEY);
+          if (isCacheEntryValid(cachedEntry)) {
+            const m = pickMap(cachedEntry.data);
+            if (m) {
+              futggEvoAliasMap = m;
+              return m;
+            }
+          }
+          try {
+            const remoteJson = await fetchRemoteJsonWithFallback(withCacheBust(FUTGG_EVO_ALIAS_URLS));
+            const m = pickMap(remoteJson);
+            if (m) {
+              setStorageValue(FUTGG_EVO_ALIAS_STORAGE_KEY, {
+                timestamp: Date.now(),
+                data: remoteJson
+              });
+              futggEvoAliasMap = m;
+              console.log('[OAO] fut.gg 中文名对照表已加载:', Object.keys(m).length, '条（远程）');
+              return m;
+            }
+          } catch (error) {
+            // 拉取失败：退回到任意年龄的本地缓存（有旧数据总比完全失配好）
+            if (cachedEntry && cachedEntry.data) {
+              const m = pickMap(cachedEntry.data);
+              if (m) {
+                futggEvoAliasMap = m;
+                console.warn('[OAO] fut.gg 中文名对照表拉取失败，沿用本地缓存:', Object.keys(m).length, '条');
+                return m;
+              }
+            }
+            console.warn('[OAO] fut.gg 中文名对照表不可用（不影响其它翻译）');
+          }
+          futggEvoAliasMap = null;
+          return null;
+        } finally {
+          futggEvoAliasLoadPromise = null;
+        }
+      })();
+    }
+    return futggEvoAliasLoadPromise;
   }
 
   // 强制刷新进化字典
@@ -5456,7 +5525,43 @@ function showMessage(message, type = 'info') {
         }
       }
     }
-    
+
+    // 兜底：fut.gg 官方中文名 → 对照表 → 进化 id / 英文名 → 词典条目
+    // 场景：fut.gg 中文页显示官方中文（如「苦干者」），词典里是用户译文（如「球场工兵」），
+    //       字面匹配必然失配 → 进化名不翻译。用对照表把中文名换成进化 id，再按 id 精确命中。
+    const aliasMap = options.futggEvoAlias;
+    if (aliasMap && typeof aliasMap === 'object') {
+      const candidates = aliasMap[pageTranslationValue] || aliasMap[pageText];
+      if (Array.isArray(candidates)) {
+        for (const cand of candidates) {
+          if (!cand) continue;
+          // ① 优先按进化 id 精确命中（同名多进化时最准）
+          if (cand.id != null && cand.id !== '') {
+            const hit = findEvolutionById(dict, cand.id, 'futgg_id');
+            if (hit) {
+              const translation = getTranslationValue(hit.entry, options.useShortenTerms, hit.key);
+              const source = getSourceValue(hit.entry);
+              if (translation) {
+                return { key: hit.key, translation, source, evolutionId: String(cand.id) };
+              }
+            }
+          }
+          // ② 没有 id 时退化为英文名匹配（词典 key 就是英文名）
+          if (cand.en) {
+            const key = dict[cand.en] ? cand.en : (dict[String(cand.en).toUpperCase()] ? String(cand.en).toUpperCase() : '');
+            if (key) {
+              const dictValue = dict[key];
+              const translation = getTranslationValue(dictValue, options.useShortenTerms, key);
+              const source = getSourceValue(dictValue);
+              if (translation) {
+                return { key, translation, source, evolutionId: cand.id != null ? String(cand.id) : '' };
+              }
+            }
+          }
+        }
+      }
+    }
+
     return null;
   }
 
@@ -5472,6 +5577,11 @@ function showMessage(message, type = 'info') {
     if (!dictionaryCache.evolutions || Object.keys(dictionaryCache.evolutions).length === 0) {
       // console.log('[OAO] 加载进化字典');
       await loadEvolutionsDictionary();
+    }
+
+    // 加载 fut.gg 官方中文名 → 进化 id 对照表（兜底增强；拉不到不阻塞翻译）
+    if (!futggEvoAliasMap) {
+      await loadFutggEvoAlias();
     }
     
     // 检查是否需要加载内置字典（不存在或为空对象）
@@ -11357,6 +11467,8 @@ function showMessage(message, type = 'info') {
             showOriginalWithBrackets: SHOW_ORIGINAL_WITH_BRACKETS,
             extraDictionaries: extraDictionaries,
             evolutionDictionary: evolutionDictionary,
+            // fut.gg 官方中文名 → 进化 id 对照表：用于「官方中文 ≠ 用户译文」时按 id 精确命中词典
+            futggEvoAlias: futggEvoAliasMap,
             // FUTGG 翻译关闭时（evo-lab 专用），不运行通用批处理循环
             // 只执行各页面的进化名称专用处理块，避免翻译特技、角色、基础术语等通用字典内容
             skipGeneralTranslation: !futggTranslationEnabled

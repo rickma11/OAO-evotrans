@@ -47,132 +47,158 @@
   {
     "name": "Relentless+",
     "CN": "坚持不懈+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2575"
   },
   {
     "name": "Enforcer+",
     "CN": "执行者+",
-    "timestamp": 1784301489834
+    "timestamp": 1784301489834,
+    "futgg_id": "2580"
   },
   {
     "name": "Long Throw+",
     "CN": "远距离界外球+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2568"
   },
   {
     "name": "Jockey+",
     "CN": "跟防+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2587"
   },
   {
     "name": "Bruiser+",
     "CN": "斗士+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2591"
   },
   {
     "name": "Slide Tackle+",
     "CN": "滑铲+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2576"
   },
   {
     "name": "Block+",
     "CN": "封堵+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2569"
   },
   {
     "name": "Intercept+",
     "CN": "拦截+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2594"
   },
   {
     "name": "Aerial Fortress+",
     "CN": "空中堡垒+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2582"
   },
   {
     "name": "Gamechanger+",
     "CN": "颠覆者+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2585"
   },
   {
     "name": "First Touch+",
     "CN": "第一脚触球+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2571"
   },
   {
     "name": "Dead Ball+",
     "CN": "死球+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2566"
   },
   {
     "name": "Chip Shot+",
     "CN": "吊射+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2564"
   },
   {
     "name": "Acrobatic+",
     "CN": "杂耍+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2567"
   },
   {
     "name": "Incisive Pass+",
     "CN": "切入传球+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2596"
   },
   {
     "name": "Precision Header+",
     "CN": "精准头球+",
-    "timestamp": 1782750208746
+    "timestamp": 1782750208746,
+    "futgg_id": "2572"
   },
   {
     "name": "Low Driven Shot+",
     "CN": "大力低射+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2592"
   },
   {
     "name": "Power Shot+",
     "CN": "大力射门+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2584"
   },
   {
     "name": "Trickster+",
     "CN": "诡术师+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2588"
   },
   {
     "name": "Long Ball Pass+",
     "CN": "远距离传球+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2563"
   },
   {
     "name": "Technical+",
     "CN": "技术+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2595"
   },
   {
     "name": "Inventive+",
     "CN": "别出心裁+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2589"
   },
   {
     "name": "Whipped Pass+",
     "CN": "快速传球+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2565"
   },
   {
     "name": "Press Proven+",
     "CN": "紧逼好手+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2570"
   },
   {
     "name": "Pinged Pass+",
     "CN": "大力传球+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2599"
   },
   {
     "name": "Rapid+",
     "CN": "灵动迅捷+",
-    "timestamp": 1782750208747
+    "timestamp": 1782750208747,
+    "futgg_id": "2598"
   },
   {
     "name": "Trickster Boost",
@@ -1376,7 +1402,8 @@
   {
     "name": "Tiki Taka+",
     "CN": "TikiTaka+",
-    "timestamp": 1783250386727
+    "timestamp": 1783250386727,
+    "futgg_id": "2583"
   },
   {
     "name": "Steel Guard",
@@ -2263,7 +2290,8 @@
     "name": "Season Ladder Excellence [SP 27]",
     "CN": "赛季天梯卓越",
     "timestamp": 1782747565495,
-    "source": "通行证27级"
+    "source": "通行证27级",
+    "futgg_id": "2614"
   },
   {
     "name": "Intercept+ [SP 27]",
@@ -2286,7 +2314,8 @@
   {
     "name": "Anticipate+",
     "CN": "预判+",
-    "timestamp": 1782751460548
+    "timestamp": 1782751460548,
+    "futgg_id": "2593"
   },
   {
     "name": "Creative Outlet",
@@ -2387,37 +2416,44 @@
   {
     "name": "Footwork+",
     "CN": "步法+",
-    "timestamp": 1782919858504
+    "timestamp": 1782919858504,
+    "futgg_id": "2590"
   },
   {
     "name": "Finesse Shot+",
     "CN": "精准射门+",
-    "timestamp": 1782919491787
+    "timestamp": 1782919491787,
+    "futgg_id": "2600"
   },
   {
     "name": "Quick Step+",
     "CN": "健步如飞+",
-    "timestamp": 1782919524445
+    "timestamp": 1782919524445,
+    "futgg_id": "2597"
   },
   {
     "name": "1v1 Close Down+",
     "CN": "1 对 1 紧逼+",
-    "timestamp": 1784301521675
+    "timestamp": 1784301521675,
+    "futgg_id": "2586"
   },
   {
     "name": "Cross Claimer+",
     "CN": "传中没收者+",
-    "timestamp": 1782919709999
+    "timestamp": 1782919709999,
+    "futgg_id": "2574"
   },
   {
     "name": "Deflector+",
     "CN": "偏转+",
-    "timestamp": 1782919761365
+    "timestamp": 1782919761365,
+    "futgg_id": "2581"
   },
   {
     "name": "Far Throw+",
     "CN": "远距离抛球+",
-    "timestamp": 1782919807215
+    "timestamp": 1782919807215,
+    "futgg_id": "2573"
   },
   {
     "name": "Glory Hunter - Low Driven",
@@ -2455,12 +2491,14 @@
   {
     "name": "Far Throw+",
     "CN": "远距离抛球+",
-    "timestamp": 1782925407264
+    "timestamp": 1782925407264,
+    "futgg_id": "2573"
   },
   {
     "name": "Deflector+",
     "CN": "偏转+",
-    "timestamp": 1782925434482
+    "timestamp": 1782925434482,
+    "futgg_id": "2581"
   },
   {
     "name": "Knockout King",
@@ -2644,7 +2682,8 @@
   {
     "name": "Anticipate",
     "CN": "预判",
-    "timestamp": 1783252553828
+    "timestamp": 1783252553828,
+    "futgg_id": "2629"
   },
   {
     "name": "Incisive Pass",
@@ -2654,7 +2693,8 @@
   {
     "name": "Intercept",
     "CN": "拦截",
-    "timestamp": 1783252573251
+    "timestamp": 1783252573251,
+    "futgg_id": "2651"
   },
   {
     "name": "Finesse Shot",
@@ -2664,7 +2704,8 @@
   {
     "name": "Pinged Pass",
     "CN": "大力传球",
-    "timestamp": 1783252588077
+    "timestamp": 1783252588077,
+    "futgg_id": "2501"
   },
   {
     "name": "Bruiser",
@@ -2684,7 +2725,8 @@
   {
     "name": "Technical",
     "CN": "技术",
-    "timestamp": 1783252631744
+    "timestamp": 1783252631744,
+    "futgg_id": "2543"
   },
   {
     "name": "Deflector",
@@ -2724,7 +2766,8 @@
   {
     "name": "Far Reach+",
     "CN": "远扑+",
-    "timestamp": 1783252901832
+    "timestamp": 1783252901832,
+    "futgg_id": "2579"
   },
   {
     "name": "Scoring Sensation",
@@ -2990,7 +3033,8 @@
   {
     "name": "Gamechanger",
     "CN": "颠覆者",
-    "timestamp": 1784301232898
+    "timestamp": 1784301232898,
+    "futgg_id": "2558"
   },
   {
     "name": "Press Proven",
@@ -3065,12 +3109,14 @@
   {
     "name": "Finesse Shot+",
     "CN": "推射+",
-    "timestamp": 1784301544601
+    "timestamp": 1784301544601,
+    "futgg_id": "2600"
   },
   {
     "name": "Far Reach+",
     "CN": "远距离出击+",
-    "timestamp": 1784301574546
+    "timestamp": 1784301574546,
+    "futgg_id": "2579"
   },
   {
     "name": "The Humble Viking",
@@ -4057,7 +4103,8 @@
     "name": "Ultimate Scream",
     "CN": "终极尖叫",
     "timestamp": 1787344596158,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2626"
   },
   {
     "name": "Leyenda de Moncada",
@@ -4222,7 +4269,8 @@
     "name": "Repeat Delivery",
     "CN": "持续输送",
     "timestamp": 1789580295026,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2489"
   },
   {
     "name": "Intro to Pathway Evolutions",
@@ -4236,14 +4284,16 @@
     "CN": "中场磨砺",
     "timestamp": 1789691170349,
     "source": "高级通行证1级",
-    "futbin_id": "7"
+    "futbin_id": "7",
+    "futgg_id": "2493"
   },
   {
     "name": "Striker Glow Up [SP 7]",
     "CN": "前锋蜕变",
     "timestamp": 1789647895271,
     "source": "通行证7级",
-    "futbin_id": "8"
+    "futbin_id": "8",
+    "futgg_id": "2494"
   },
   {
     "name": "Relentless [SP 11]",
@@ -4265,209 +4315,243 @@
     "name": "Believe",
     "CN": "相信",
     "timestamp": 1789647209488,
-    "source": "Ted Lasso的大师班任务"
+    "source": "Ted Lasso的大师班任务",
+    "futgg_id": "2500"
   },
   {
     "name": "Winger Glow Up [SP+ 26]",
     "CN": "边锋蜕变",
     "timestamp": 1791957241640,
     "source": "高级通行证26级",
-    "futbin_id": "11"
+    "futbin_id": "11",
+    "futgg_id": "2497"
   },
   {
     "name": "Tactical Ascent [SP+ 14]",
     "CN": "战术晋升",
     "timestamp": 1789691283239,
     "source": "高级通行证14级",
-    "futbin_id": "10"
+    "futbin_id": "10",
+    "futgg_id": "2496"
   },
   {
     "name": "Creative or Composed? [SP 27]",
     "CN": "创意还是镇定？",
     "timestamp": 1791957256920,
     "source": "通行证27级",
-    "futbin_id": "12"
+    "futbin_id": "12",
+    "futgg_id": "2498"
   },
   {
     "name": "Shooting Practice [SP+ 28]",
     "CN": "射门练习",
     "timestamp": 1789647992579,
     "source": "高级通行证28级",
-    "futbin_id": "13"
+    "futbin_id": "13",
+    "futgg_id": "2499"
   },
   {
     "name": "Fullback Fork",
     "CN": "边后卫分支",
     "timestamp": 1789750865312,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2502"
   },
   {
     "name": "Ones to Watch Retro 20",
     "CN": "焦点球员复古20卡面",
     "timestamp": 1789923966263,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2523"
   },
   {
     "name": "Ones to Watch Retro 19",
     "CN": "焦点球员复古19卡面",
     "timestamp": 1789923961666,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2521"
   },
   {
     "name": "Ones to Watch Retro 18",
     "CN": "焦点球员复古18卡面",
     "timestamp": 1789923957326,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2522"
   },
   {
     "name": "Creative Crossroads",
     "CN": "创意十字路口",
     "timestamp": 1789923942731,
-    "source": "路线"
+    "source": "路线",
+    "futgg_id": "2506"
   },
   {
     "name": "Midfield Glow Up",
     "CN": "中场蜕变",
     "timestamp": 1790096653071,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2507"
   },
   {
     "name": "Frontline Paradox",
     "CN": "锋线悖论",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2508"
   },
   {
     "name": "LB Roles++",
     "CN": "LB角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2520"
   },
   {
     "name": "CB Roles++",
     "CN": "CB角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2519"
   },
   {
     "name": "RB Roles++",
     "CN": "RB角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2518"
   },
   {
     "name": "RM Roles++",
     "CN": "RM角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2517"
   },
   {
     "name": "LM Roles++",
     "CN": "LM角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2516"
   },
   {
     "name": "CDM Roles++",
     "CN": "CDM角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2515"
   },
   {
     "name": "LW Roles++",
     "CN": "LW角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2514"
   },
   {
     "name": "GK Roles++",
     "CN": "GK角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2513"
   },
   {
     "name": "CM Roles++",
     "CN": "CM角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2512"
   },
   {
     "name": "CAM Roles++",
     "CN": "CAM角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2511"
   },
   {
     "name": "RW Roles++",
     "CN": "RW角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2510"
   },
   {
     "name": "ST Roles++",
     "CN": "ST角色++",
     "timestamp": 1790360143610,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2509"
   },
   {
     "name": "Pivot Shift",
     "CN": "枢纽转型",
     "timestamp": 1790442788790,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2524"
   },
   {
     "name": "Flank Identity",
     "CN": "侧翼定位",
     "timestamp": 1790615313535,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2525"
   },
   {
     "name": "Gallery Excellence",
     "CN": "收藏馆卓越",
     "timestamp": 1790738212688,
-    "source": "收藏馆里程碑任务"
+    "source": "收藏馆里程碑任务",
+    "futgg_id": "2527"
   },
   {
     "name": "Trust the Keeper",
     "CN": "相信门将",
     "timestamp": 1790787743295,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2531"
   },
   {
     "name": "Frontline Flair",
     "CN": "锋线天赋",
     "timestamp": 1790868867975,
-    "source": "100周赛代币"
+    "source": "100周赛代币",
+    "futgg_id": "2532"
   },
   {
     "name": "Backline Conductor",
     "CN": "防线指挥官",
     "timestamp": 1790877354561,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2533"
   },
   {
     "name": "Wing Specialization",
     "CN": "边路专精",
     "timestamp": 1790964097023,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2534"
   },
   {
     "name": "Regista Realm",
     "CN": "拖后组织核心领域",
     "timestamp": 1791059960811,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2537"
   },
   {
     "name": "Goal Guardian",
     "CN": "球门守护者",
     "timestamp": 1791219882238,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2538"
   },
   {
     "name": "Nine Duty",
     "CN": "九号职责",
     "timestamp": 1791306390214,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2539"
   },
   {
     "name": "Batigol Precision",
@@ -4480,7 +4564,8 @@
     "name": "Future Stars Academy I",
     "CN": "明日之星学院 1",
     "timestamp": 1792305104301,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2541"
   },
   {
     "name": "Technical",
@@ -4500,79 +4585,92 @@
     "name": "Playmaker Reborn",
     "CN": "组织核心重生",
     "timestamp": 1791665214373,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2548"
   },
   {
     "name": "Future Stars Academy II",
     "CN": "明日之星学院 2",
     "timestamp": 1792305100406,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2549"
   },
   {
     "name": "Touchline Magic",
     "CN": "边线魔法",
     "timestamp": 1791853550886,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2550"
   },
   {
     "name": "Future Stars Academy III",
     "CN": "明日之星学院 3",
     "timestamp": 1792305096170,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2551"
   },
   {
     "name": "Side Step",
     "CN": "迂回路线",
     "timestamp": 1791997368221,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2552"
   },
   {
     "name": "Golden Stars",
     "CN": "金星战士",
     "timestamp": 1792081798719,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2555"
   },
   {
     "name": "Pink Fire",
     "CN": "粉红火焰",
     "timestamp": 1792081821052,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2554"
   },
   {
     "name": "Centre Stage",
     "CN": "中路舞台",
     "timestamp": 1792084507738,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2556"
   },
   {
     "name": "Future Stars Academy IV",
     "CN": "明日之星学院 4",
     "timestamp": 1792305091274,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2561"
   },
   {
     "name": "Speed Bump",
     "CN": "疾速壁垒",
     "timestamp": 1792172087040,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2557"
   },
   {
     "name": "Season 1 Badge [SP 27]",
     "CN": "第1赛季徽章",
     "timestamp": 1792223247776,
-    "source": "通行证27级"
+    "source": "通行证27级",
+    "futgg_id": "2528"
   },
   {
     "name": "Destined for Glory Regular Badge",
     "CN": "命定荣耀普通徽章",
     "timestamp": 1792223405544,
-    "source": "任务"
+    "source": "任务",
+    "futgg_id": "2530"
   },
   {
     "name": "Destined for Glory Premium Badge",
     "CN": "命定荣耀高级徽章",
     "timestamp": 1792223334703,
-    "source": "任务"
+    "source": "任务",
+    "futgg_id": "2535"
   },
   {
     "name": "Future Stars Premium Badge",
@@ -4590,50 +4688,58 @@
     "name": "Arrow Spin",
     "CN": "箭头旋转",
     "timestamp": 1792223494599,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2545"
   },
   {
     "name": "Prism Lights",
     "CN": "棱镜流光",
     "timestamp": 1792223521146,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2546"
   },
   {
     "name": "Middle Management",
     "CN": "统筹中场",
     "timestamp": 1792257941782,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2562"
   },
   {
     "name": "Purple Stars",
     "CN": "紫星",
     "timestamp": 1792258097760,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2577"
   },
   {
     "name": "Blue Stars",
     "CN": "蓝星",
     "timestamp": 1792258109737,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2578"
   },
   {
     "name": "Zoomaestro",
     "CN": "疾速大师",
     "timestamp": 1792343038791,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2602"
   },
   {
     "name": "Side Stopper",
     "CN": "边路拦截者",
     "timestamp": 1792624035207,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2604"
   },
   {
     "name": "Dual Identity [SP+ 14]",
     "CN": "双重身份",
     "timestamp": 1792668250681,
     "source": "高级通行证14级",
-    "futbin_id": "113"
+    "futbin_id": "113",
+    "futgg_id": "2616"
   },
   {
     "name": "Corridor Control [SP+ 5]",
@@ -4656,21 +4762,24 @@
     "CN": "边路冲浪者",
     "timestamp": 1792668295198,
     "source": "通行证11级",
-    "futbin_id": "107"
+    "futbin_id": "107",
+    "futgg_id": "2610"
   },
   {
     "name": "Line of Sight [SP 7]",
     "CN": "视线所及",
     "timestamp": 1792668309757,
     "source": "通行证7级",
-    "futbin_id": "106"
+    "futbin_id": "106",
+    "futgg_id": "2609"
   },
   {
     "name": "Pamplona Grit [SP 16]",
     "CN": "潘普洛纳坚韧",
-    "timestamp": 1792668324948,
+    "timestamp": 1796563147632,
     "source": "通行证16级",
-    "futbin_id": "105"
+    "futbin_id": "105",
+    "futgg_id": "2608"
   },
   {
     "name": "Flank Masterclass [SP+ 22]",
@@ -4699,21 +4808,24 @@
     "name": "Season 2 Badge [SP 27]",
     "CN": "第2赛季徽章",
     "timestamp": 1792661778746,
-    "source": "通行证27级"
+    "source": "通行证27级",
+    "futgg_id": "2619"
   },
   {
     "name": "Ultimate Scream Retro 20 [SP 27]",
     "CN": "终极尖叫复古20卡面",
     "timestamp": 1792668233873,
     "source": "通行证27级",
-    "futbin_id": "115"
+    "futbin_id": "115",
+    "futgg_id": "2618"
   },
   {
     "name": "Ultimate Scream Retro 19 [SP+ 26]",
     "CN": "终极尖叫复古19卡面",
     "timestamp": 1793977360157,
     "source": "通行证26级",
-    "futbin_id": "114"
+    "futbin_id": "114",
+    "futgg_id": "2617"
   },
   {
     "name": "Ultimate Scream Retro 17",
@@ -4726,19 +4838,22 @@
     "name": "Center Spectre",
     "CN": "中场幽影",
     "timestamp": 1792774871710,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2631"
   },
   {
     "name": "The Haunted Wall",
     "CN": "鬼魅铁壁",
     "timestamp": 1792775692103,
-    "source": "500尖叫代币"
+    "source": "500尖叫代币",
+    "futgg_id": "2622"
   },
   {
     "name": "Wicked Winger",
     "CN": "邪恶边锋",
     "timestamp": 1792775718898,
-    "source": "900尖叫代币"
+    "source": "900尖叫代币",
+    "futgg_id": "2623"
   },
   {
     "name": "Shadow Striker++",
@@ -4777,85 +4892,99 @@
     "name": "Creep Inside",
     "CN": "悄然内收",
     "timestamp": 1792861308989,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2632"
   },
   {
     "name": "Witching Hour",
     "CN": "巫魔时刻",
     "timestamp": 1792966437080,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2636"
   },
   {
     "name": "Rise From the Grave",
     "CN": "揭棺而起",
     "timestamp": 1793056210245,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2637"
   },
   {
     "name": "Bone Builder",
     "CN": "骸骨组织者",
     "timestamp": 1793211833901,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2639"
   },
   {
     "name": "False Seven",
     "CN": "伪七号",
     "timestamp": 1793392749890,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2642"
   },
   {
     "name": "Ultimate Scream Regular Badge",
     "CN": "Ultimate Scream普通徽章",
     "timestamp": 1793393552780,
-    "source": "食尸盛宴任务"
+    "source": "食尸盛宴任务",
+    "futgg_id": "2641"
   },
   {
     "name": "Ultimate Scream Hero Badge",
     "CN": "Ultimate Scream英雄徽章",
     "timestamp": 1793393577881,
-    "source": "食尸盛宴任务"
+    "source": "食尸盛宴任务",
+    "futgg_id": "2640"
   },
   {
     "name": "Two Faces of Fear",
     "CN": "双面恐惧",
     "timestamp": 1793487841181,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2643"
   },
   {
     "name": "Green Classic Arrow Spin",
     "CN": "绿色经典箭头旋转",
     "timestamp": 1793488382951,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2645"
   },
   {
     "name": "Red Fire",
     "CN": "赤焰",
     "timestamp": 1793488407036,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2644"
   },
   {
     "name": "Luiz Legacy",
     "CN": "Luiz传承",
     "timestamp": 1793537785799,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2646"
   },
   {
     "name": "No Soul Shall Pass",
     "CN": "万魂莫开",
     "timestamp": 1793649445460,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2647"
   },
   {
     "name": "Glow Guard",
     "CN": "光耀卫士",
     "timestamp": 1793823484773,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2648"
   },
   {
     "name": "Strings of Fate",
     "CN": "命运之线",
     "timestamp": 1793911269068,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2649"
   },
   {
     "name": "Clinical or Technical?",
@@ -4873,7 +5002,8 @@
     "name": "Matchday Marksman",
     "CN": "比赛日射手",
     "timestamp": 1794004097277,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2650"
   },
   {
     "name": "Intercept",
@@ -4887,37 +5017,43 @@
     "name": "Blue Fire",
     "CN": "蓝焰",
     "timestamp": 1794090823774,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2653"
   },
   {
     "name": "Ice Cold",
     "CN": "冷若冰霜",
     "timestamp": 1794090851398,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2652"
   },
   {
     "name": "Underdog Run",
     "CN": "黑马征程",
     "timestamp": 1794174575372,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2656"
   },
   {
     "name": "Hawk Instinct",
     "CN": "鹰眼本能",
     "timestamp": 1794197828107,
-    "source": "转会禁令快闪Rush任务"
+    "source": "转会禁令快闪Rush任务",
+    "futgg_id": "2654"
   },
   {
     "name": "Clean Sheet Nights",
     "CN": "零封之夜",
     "timestamp": 1794253083467,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2657"
   },
   {
     "name": "Under the Lights",
     "CN": "聚光灯下",
     "timestamp": 1794342789581,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2658"
   },
   {
     "name": "Clinical or Technical? [SP+ 28]",
@@ -4930,67 +5066,78 @@
     "name": "Streets Won't Forget",
     "CN": "街头传奇",
     "timestamp": 1794516318355,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2659"
   },
   {
     "name": "Backline Bastion",
     "CN": "后防堡垒",
     "timestamp": 1794599440063,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2660"
   },
   {
     "name": "Hall of FUT Regular Badge",
     "CN": "FUT名人堂: 觉醒普通徽章",
     "timestamp": 1794600329629,
-    "source": "任务"
+    "source": "任务",
+    "futgg_id": "2663"
   },
   {
     "name": "Hall of FUT Premium Badge",
     "CN": "FUT名人堂: 觉醒高级徽章",
     "timestamp": 1794600415279,
-    "source": "任务"
+    "source": "任务",
+    "futgg_id": "2662"
   },
   {
     "name": "Striker School",
     "CN": "前锋学堂",
     "timestamp": 1794694956240,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2665"
   },
   {
     "name": "Match Spark",
     "CN": "比赛星火",
     "timestamp": 1794695005065,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2666"
   },
   {
     "name": "Red Classic Arrow Spin",
     "CN": "红色经典箭头旋转",
     "timestamp": 1794695022018,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2667"
   },
   {
     "name": "Right-Hand Drive",
     "CN": "右舵驾驶",
     "timestamp": 1794771667834,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2668"
   },
   {
     "name": "Feline Flex",
     "CN": "灵猫身手",
     "timestamp": 1794950827753,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2669"
   },
   {
     "name": "Top Tier Striker",
     "CN": "顶级前锋",
     "timestamp": 1795115597818,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2670"
   },
   {
     "name": "Circuit Breaker",
     "CN": "断路器",
     "timestamp": 1795209232126,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2671"
   },
   {
     "name": "Zero to Sixty",
@@ -5003,43 +5150,50 @@
     "name": "Full Overload",
     "CN": "全面超载",
     "timestamp": 1795209410358,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2684"
   },
   {
     "name": "Thunderstruck Regular Badge",
     "CN": "雷霆出击普通徽章",
     "timestamp": 1795212652167,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2680"
   },
   {
     "name": "Thunderstruck Premium Badge",
     "CN": "雷霆出击高级徽章",
     "timestamp": 1795212666978,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2674"
   },
   {
     "name": "Pink Lightning",
     "CN": "粉色闪电",
     "timestamp": 1795212680539,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2676"
   },
   {
     "name": "Yellow Lightning",
     "CN": "黄色闪电",
     "timestamp": 1795212698202,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2682"
   },
   {
     "name": "High Voltage",
     "CN": "高电压",
     "timestamp": 1795213132829,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2686"
   },
   {
     "name": "Static Charge",
     "CN": "静电充能",
     "timestamp": 1795213153307,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2685"
   },
   {
     "name": "Pocket Watcher",
@@ -5059,49 +5213,57 @@
     "name": "Field General",
     "CN": "场上指挥官",
     "timestamp": 1795242925366,
-    "source": "追风者任务"
+    "source": "追风者任务",
+    "futgg_id": "2679"
   },
   {
     "name": "Slick Operator",
     "CN": "灵巧操盘手",
     "timestamp": 1795242969051,
-    "source": "追风者任务"
+    "source": "追风者任务",
+    "futgg_id": "2672"
   },
   {
     "name": "Storm Wall",
     "CN": "风暴墙",
     "timestamp": 1795294394462,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2689"
   },
   {
     "name": "Lightning Rod",
     "CN": "避雷针",
     "timestamp": 1795377201827,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2690"
   },
   {
     "name": "Forked Lightning",
     "CN": "叉状闪电",
     "timestamp": 1795469481052,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2691"
   },
   {
     "name": "Switchback Dynamo",
     "CN": "折返永动机",
     "timestamp": 1795645672159,
-    "source": "训练营"
+    "source": "训练营",
+    "futgg_id": "2692"
   },
   {
     "name": "Tempest Strike",
     "CN": "风暴突击",
     "timestamp": 1795728091428,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2694"
   },
   {
     "name": "Static Surge",
     "CN": "静电狂涌",
     "timestamp": 1795728107038,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2695"
   },
   {
     "name": "Struck by Lightning",
@@ -5114,49 +5276,57 @@
     "name": "Galvanic Wing",
     "CN": "电光之翼",
     "timestamp": 1795814802650,
-    "source": "付费进化"
+    "source": "付费进化",
+    "futgg_id": "2698"
   },
   {
     "name": "Final Bolt",
     "CN": "最终雷击",
     "timestamp": 1795814759161,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2699"
   },
   {
     "name": "Rolling Thunder",
     "CN": "滚雷",
     "timestamp": 1795814787774,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2700"
   },
   {
     "name": "Initial Spark",
     "CN": "初始星火",
     "timestamp": 1795814843332,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2701"
   },
   {
     "name": "Semiconductor",
     "CN": "半导体",
     "timestamp": 1795904750073,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2702"
   },
   {
     "name": "Lightning Reflexes",
     "CN": "闪电反应",
     "timestamp": 1795904783642,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2705"
   },
   {
     "name": "Eye of the Storm",
     "CN": "超级巨星之眼",
     "timestamp": 1795904821413,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2706"
   },
   {
     "name": "Shock & Awe",
     "CN": "震慑全场",
     "timestamp": 1795976093365,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2707"
   },
   {
     "name": "Claim and Contain",
@@ -5169,25 +5339,29 @@
     "name": "Lightning in a Bottle",
     "CN": "瓶中闪电",
     "timestamp": 1796071354890,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2710"
   },
   {
     "name": "Ground Wire",
     "CN": "接地线",
     "timestamp": 1796160053397,
-    "source": "进化"
+    "source": "进化",
+    "futgg_id": "2711"
   },
   {
     "name": "Green Lightning",
     "CN": "绿色闪电",
     "timestamp": 1796200021710,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2688"
   },
   {
     "name": "Blue Lightning",
     "CN": "蓝色闪电",
     "timestamp": 1796200033558,
-    "source": "装饰"
+    "source": "装饰",
+    "futgg_id": "2687"
   },
   {
     "name": "Ones to Watch Retro 18 [SP 27]",
@@ -5263,7 +5437,8 @@
     "name": "HOF Maestro",
     "CN": "名人堂大师",
     "timestamp": 1796303771707,
-    "source": "500收藏馆代币"
+    "source": "500收藏馆代币",
+    "futgg_id": "2713"
   },
   {
     "name": "Viking Row",
@@ -5328,7 +5503,8 @@
     "name": "HOF Shield",
     "CN": "名人堂之盾",
     "timestamp": 1796303787507,
-    "source": "500收藏馆代币"
+    "source": "500收藏馆代币",
+    "futgg_id": "2712"
   },
   {
     "name": "Season 3 Badge",
@@ -5395,15 +5571,15 @@
   },
   {
     "name": "PL Barclaysmen Regular Badge",
-    "CN": "英超Barclaysmen高级徽章",
-    "timestamp": 1796503330734,
+    "CN": "英超Barclaysmen普通徽章",
+    "timestamp": 1796564453726,
     "source": "装饰",
     "futgg_id": "2734"
   },
   {
     "name": "PL Barclaysmen Premium Badge",
-    "CN": "英超Barclaysmen普通徽章",
-    "timestamp": 1796503346186,
+    "CN": "英超Barclaysmen高级徽章",
+    "timestamp": 1796564447140,
     "source": "装饰",
     "futgg_id": "2735"
   },

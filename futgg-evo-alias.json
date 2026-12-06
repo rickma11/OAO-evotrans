@@ -1,0 +1,1036 @@
+{
+  "ver": 27,
+  "generated_at": 1796565048,
+  "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
+  "count": 139,
+  "map": {
+    "1 对 1 紧逼+": [
+      {
+        "id": 2586,
+        "eaId": "2779",
+        "en": "1v1 Close Down+"
+      }
+    ],
+    "Batigol 精准射术": [
+      {
+        "id": 2624,
+        "eaId": "2814",
+        "en": "Batigol Precision"
+      }
+    ],
+    "FUT 名人堂普通徽章": [
+      {
+        "id": 2663,
+        "eaId": "2862",
+        "en": "Hall of FUT Regular Badge"
+      }
+    ],
+    "FUT 名人堂高级徽章": [
+      {
+        "id": 2662,
+        "eaId": "2861",
+        "en": "Hall of FUT Premium Badge"
+      }
+    ],
+    "Kop 队长": [
+      {
+        "id": 2731,
+        "eaId": "2934",
+        "en": "Kop Captain"
+      }
+    ],
+    "La Pausa": [
+      {
+        "id": 2730,
+        "eaId": "2931",
+        "en": "La Pausa"
+      }
+    ],
+    "PL Barclaysmen 普通队徽": [
+      {
+        "id": 2734,
+        "eaId": "2935",
+        "en": "PL Barclaysmen Regular Badge"
+      }
+    ],
+    "PL Barclaysmen 高级队徽": [
+      {
+        "id": 2735,
+        "eaId": "2936",
+        "en": "PL Barclaysmen Premium Badge"
+      }
+    ],
+    "Studge 摇摆舞": [
+      {
+        "id": 2736,
+        "eaId": "2939",
+        "en": "Studge Shuffle"
+      }
+    ],
+    "Tiki Taka+": [
+      {
+        "id": 2583,
+        "eaId": "2792",
+        "en": "Tiki Taka+"
+      },
+      {
+        "id": 2733,
+        "eaId": "2933",
+        "en": "Tiki Taka+"
+      }
+    ],
+    "Ultimate Scream": [
+      {
+        "id": 2612,
+        "eaId": "2819",
+        "en": "Ultimate Scream [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream [SP+ 26]": [
+      {
+        "id": 2612,
+        "eaId": "2819",
+        "en": "Ultimate Scream [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream 复古 17": [
+      {
+        "id": 2613,
+        "eaId": "2820",
+        "en": "Ultimate Scream Retro 17 [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream 复古 17 [SP+ 26]": [
+      {
+        "id": 2613,
+        "eaId": "2820",
+        "en": "Ultimate Scream Retro 17 [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream 复古 19": [
+      {
+        "id": 2617,
+        "eaId": "2817",
+        "en": "Ultimate Scream Retro 19 [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream 复古 19 [SP+ 26]": [
+      {
+        "id": 2617,
+        "eaId": "2817",
+        "en": "Ultimate Scream Retro 19 [SP+ 26]"
+      }
+    ],
+    "Ultimate Scream 复古 20": [
+      {
+        "id": 2618,
+        "eaId": "2818",
+        "en": "Ultimate Scream Retro 20 [SP 27]"
+      }
+    ],
+    "Ultimate Scream 复古 20 [SP 27]": [
+      {
+        "id": 2618,
+        "eaId": "2818",
+        "en": "Ultimate Scream Retro 20 [SP 27]"
+      }
+    ],
+    "中前卫角色++": [
+      {
+        "id": 2512,
+        "eaId": "2726",
+        "en": "CM Roles++"
+      }
+    ],
+    "中后卫角色++": [
+      {
+        "id": 2519,
+        "eaId": "2725",
+        "en": "CB Roles++"
+      }
+    ],
+    "中场转盘": [
+      {
+        "id": 2605,
+        "eaId": "2804",
+        "en": "Midfield Roundabout [SP+ 26]"
+      }
+    ],
+    "中场转盘 [SP+ 26]": [
+      {
+        "id": 2605,
+        "eaId": "2804",
+        "en": "Midfield Roundabout [SP+ 26]"
+      }
+    ],
+    "传中没收者+": [
+      {
+        "id": 2574,
+        "eaId": "2769",
+        "en": "Cross Claimer+"
+      }
+    ],
+    "传进禁区混战": [
+      {
+        "id": 2726,
+        "eaId": "2899",
+        "en": "Get It in the Mixer"
+      }
+    ],
+    "位置卓越": [
+      {
+        "id": 2693,
+        "eaId": "2894",
+        "en": "Positional Excellence"
+      }
+    ],
+    "低调天才": [
+      {
+        "id": 2718,
+        "eaId": "2923",
+        "en": "Quiet Genius [SP+ 24]"
+      }
+    ],
+    "低调天才 [SP+ 24]": [
+      {
+        "id": 2718,
+        "eaId": "2923",
+        "en": "Quiet Genius [SP+ 24]"
+      }
+    ],
+    "偏转+": [
+      {
+        "id": 2581,
+        "eaId": "2790",
+        "en": "Deflector+"
+      }
+    ],
+    "健步如飞": [
+      {
+        "id": 2547,
+        "eaId": "2747",
+        "en": "Quick Step [FC26 Carryover]"
+      }
+    ],
+    "健步如飞 [FC26 继承]": [
+      {
+        "id": 2547,
+        "eaId": "2747",
+        "en": "Quick Step [FC26 Carryover]"
+      }
+    ],
+    "健步如飞+": [
+      {
+        "id": 2597,
+        "eaId": "2775",
+        "en": "Quick Step+"
+      }
+    ],
+    "冷血还是技术？": [
+      {
+        "id": 2620,
+        "eaId": "2805",
+        "en": "Clinical or Technical? [SP+ 28]"
+      }
+    ],
+    "冷血还是技术？ [SP+ 28]": [
+      {
+        "id": 2620,
+        "eaId": "2805",
+        "en": "Clinical or Technical? [SP+ 28]"
+      }
+    ],
+    "切入传球+": [
+      {
+        "id": 2596,
+        "eaId": "2802",
+        "en": "Incisive Pass+"
+      }
+    ],
+    "别出心裁+": [
+      {
+        "id": 2589,
+        "eaId": "2782",
+        "en": "Inventive+"
+      }
+    ],
+    "前腰角色++": [
+      {
+        "id": 2511,
+        "eaId": "2724",
+        "en": "CAM Roles++"
+      }
+    ],
+    "前锋角色++": [
+      {
+        "id": 2509,
+        "eaId": "2720",
+        "en": "ST Roles++"
+      }
+    ],
+    "半导体": [
+      {
+        "id": 2702,
+        "eaId": "2917",
+        "en": "Semiconductor"
+      }
+    ],
+    "双重身份": [
+      {
+        "id": 2616,
+        "eaId": "2811",
+        "en": "Dual Identity [SP+ 14]"
+      }
+    ],
+    "双重身份 [SP+ 14]": [
+      {
+        "id": 2616,
+        "eaId": "2811",
+        "en": "Dual Identity [SP+ 14]"
+      }
+    ],
+    "可重复进化入门": [
+      {
+        "id": 2492,
+        "eaId": "2697",
+        "en": "Intro to Repeatable Evolutions"
+      }
+    ],
+    "右前卫角色++": [
+      {
+        "id": 2517,
+        "eaId": "2722",
+        "en": "RM Roles++"
+      }
+    ],
+    "右后卫角色++": [
+      {
+        "id": 2518,
+        "eaId": "2723",
+        "en": "RB Roles++"
+      }
+    ],
+    "右边锋角色++": [
+      {
+        "id": 2510,
+        "eaId": "2721",
+        "en": "RW Roles++"
+      }
+    ],
+    "吊射+": [
+      {
+        "id": 2564,
+        "eaId": "2797",
+        "en": "Chip Shot+"
+      }
+    ],
+    "名人堂之盾": [
+      {
+        "id": 2712,
+        "eaId": "2925",
+        "en": "HOF Shield"
+      }
+    ],
+    "名人堂大师": [
+      {
+        "id": 2713,
+        "eaId": "2926",
+        "en": "HOF Maestro"
+      }
+    ],
+    "名人堂核心": [
+      {
+        "id": 2714,
+        "eaId": "2927",
+        "en": "HOF Talisman"
+      }
+    ],
+    "后腰角色++": [
+      {
+        "id": 2515,
+        "eaId": "2718",
+        "en": "CDM Roles++"
+      }
+    ],
+    "场上指挥官": [
+      {
+        "id": 2679,
+        "eaId": "2878",
+        "en": "Field General"
+      }
+    ],
+    "坚持不懈+": [
+      {
+        "id": 2575,
+        "eaId": "2770",
+        "en": "Relentless+"
+      }
+    ],
+    "大力传球": [
+      {
+        "id": 2630,
+        "eaId": "2830",
+        "en": "Pinged Pass [FC26 Carryover]"
+      }
+    ],
+    "大力传球 [FC26 继承]": [
+      {
+        "id": 2630,
+        "eaId": "2830",
+        "en": "Pinged Pass [FC26 Carryover]"
+      }
+    ],
+    "大力传球+": [
+      {
+        "id": 2599,
+        "eaId": "2777",
+        "en": "Pinged Pass+"
+      }
+    ],
+    "大力低射+": [
+      {
+        "id": 2592,
+        "eaId": "2803",
+        "en": "Low Driven Shot+"
+      }
+    ],
+    "大力射门+": [
+      {
+        "id": 2584,
+        "eaId": "2793",
+        "en": "Power Shot+"
+      }
+    ],
+    "寒冷的周二夜晚": [
+      {
+        "id": 2724,
+        "eaId": "2900",
+        "en": "Cold Tuesday Night"
+      },
+      {
+        "id": 2728,
+        "eaId": "2930",
+        "en": "Cold Tuesday Night"
+      }
+    ],
+    "封堵+": [
+      {
+        "id": 2569,
+        "eaId": "2784",
+        "en": "Block+"
+      }
+    ],
+    "封闭测试参与徽章": [
+      {
+        "id": 2529,
+        "eaId": "2709",
+        "en": "Closed Beta Participation Badge"
+      }
+    ],
+    "左前卫角色++": [
+      {
+        "id": 2516,
+        "eaId": "2719",
+        "en": "LM Roles++"
+      }
+    ],
+    "左后卫角色++": [
+      {
+        "id": 2520,
+        "eaId": "2717",
+        "en": "LB Roles++"
+      }
+    ],
+    "左边锋角色++": [
+      {
+        "id": 2514,
+        "eaId": "2716",
+        "en": "LW Roles++"
+      }
+    ],
+    "影子前锋++": [
+      {
+        "id": 2621,
+        "eaId": "2834",
+        "en": "Shadow Striker++"
+      }
+    ],
+    "往禁区里砸": [
+      {
+        "id": 2727,
+        "eaId": "2929",
+        "en": "Get It in the Mixer"
+      }
+    ],
+    "快速传球+": [
+      {
+        "id": 2565,
+        "eaId": "2787",
+        "en": "Whipped Pass+"
+      }
+    ],
+    "执行者+": [
+      {
+        "id": 2580,
+        "eaId": "2799",
+        "en": "Enforcer+"
+      }
+    ],
+    "技术+": [
+      {
+        "id": 2595,
+        "eaId": "2801",
+        "en": "Technical+"
+      }
+    ],
+    "抢断与遏制": [
+      {
+        "id": 2708,
+        "eaId": "2913",
+        "en": "Claim and Contain"
+      }
+    ],
+    "拦截+": [
+      {
+        "id": 2594,
+        "eaId": "2800",
+        "en": "Intercept+"
+      }
+    ],
+    "拼命三郎": [
+      {
+        "id": 2725,
+        "eaId": "2901",
+        "en": "Grafter"
+      }
+    ],
+    "接地线": [
+      {
+        "id": 2711,
+        "eaId": "2919",
+        "en": "Ground Wire"
+      }
+    ],
+    "推射+": [
+      {
+        "id": 2600,
+        "eaId": "2778",
+        "en": "Finesse Shot+"
+      }
+    ],
+    "收藏馆卓越": [
+      {
+        "id": 2527,
+        "eaId": "2703",
+        "en": "Gallery Excellence"
+      }
+    ],
+    "斗士+": [
+      {
+        "id": 2591,
+        "eaId": "2774",
+        "en": "Bruiser+"
+      }
+    ],
+    "机械舞": [
+      {
+        "id": 2723,
+        "eaId": "2920",
+        "en": "The Robot [SP 15]"
+      }
+    ],
+    "机械舞 [SP 15]": [
+      {
+        "id": 2723,
+        "eaId": "2920",
+        "en": "The Robot [SP 15]"
+      }
+    ],
+    "杂耍+": [
+      {
+        "id": 2567,
+        "eaId": "2789",
+        "en": "Acrobatic+"
+      }
+    ],
+    "步法+": [
+      {
+        "id": 2590,
+        "eaId": "2773",
+        "en": "Footwork+"
+      }
+    ],
+    "死球+": [
+      {
+        "id": 2566,
+        "eaId": "2788",
+        "en": "Dead Ball+"
+      }
+    ],
+    "沉着拦截者": [
+      {
+        "id": 2606,
+        "eaId": "2806",
+        "en": "Composed Stopper"
+      }
+    ],
+    "注定辉煌普通徽章": [
+      {
+        "id": 2530,
+        "eaId": "2728",
+        "en": "Destined for Glory Regular Badge"
+      }
+    ],
+    "滑铲+": [
+      {
+        "id": 2576,
+        "eaId": "2771",
+        "en": "Slide Tackle+"
+      }
+    ],
+    "潘普洛纳斗志": [
+      {
+        "id": 2608,
+        "eaId": "2824",
+        "en": "Pamplona Grit [SP 16]"
+      }
+    ],
+    "潘普洛纳斗志 [SP 16]": [
+      {
+        "id": 2608,
+        "eaId": "2824",
+        "en": "Pamplona Grit [SP 16]"
+      }
+    ],
+    "灵动迅捷+": [
+      {
+        "id": 2598,
+        "eaId": "2776",
+        "en": "Rapid+"
+      },
+      {
+        "id": 2717,
+        "eaId": "2915",
+        "en": "Rapid+ [SP+ 28]"
+      }
+    ],
+    "灵动迅捷+ [SP+ 28]": [
+      {
+        "id": 2717,
+        "eaId": "2915",
+        "en": "Rapid+ [SP+ 28]"
+      }
+    ],
+    "灵巧操盘手": [
+      {
+        "id": 2672,
+        "eaId": "2883",
+        "en": "Slick Operator"
+      }
+    ],
+    "瓶中闪电": [
+      {
+        "id": 2710,
+        "eaId": "2918",
+        "en": "Lightning in a Bottle"
+      }
+    ],
+    "电光之翼": [
+      {
+        "id": 2698,
+        "eaId": "2906",
+        "en": "Galvanic Wing"
+      }
+    ],
+    "瞬间提速": [
+      {
+        "id": 2675,
+        "eaId": "2880",
+        "en": "Zero to Sixty"
+      }
+    ],
+    "空中堡垒+": [
+      {
+        "id": 2582,
+        "eaId": "2791",
+        "en": "Aerial Fortress+"
+      }
+    ],
+    "空当猎手": [
+      {
+        "id": 2683,
+        "eaId": "2872",
+        "en": "Pocket Watcher"
+      }
+    ],
+    "第 2 赛季徽章": [
+      {
+        "id": 2619,
+        "eaId": "2816",
+        "en": "Season 2 Badge [SP 27]"
+      }
+    ],
+    "第 2 赛季徽章 [SP 27]": [
+      {
+        "id": 2619,
+        "eaId": "2816",
+        "en": "Season 2 Badge [SP 27]"
+      }
+    ],
+    "第 3 赛季徽章": [
+      {
+        "id": 2715,
+        "eaId": "2904",
+        "en": "Season 3 Badge [SP 27]"
+      }
+    ],
+    "第 3 赛季徽章 [SP 27]": [
+      {
+        "id": 2715,
+        "eaId": "2904",
+        "en": "Season 3 Badge [SP 27]"
+      }
+    ],
+    "第一脚触球+": [
+      {
+        "id": 2571,
+        "eaId": "2786",
+        "en": "First Touch+"
+      }
+    ],
+    "粉色闪电": [
+      {
+        "id": 2676,
+        "eaId": "2881",
+        "en": "Pink Lightning"
+      },
+      {
+        "id": 2703,
+        "eaId": "2910",
+        "en": "Pink Lightning"
+      }
+    ],
+    "精准头球+": [
+      {
+        "id": 2572,
+        "eaId": "2772",
+        "en": "Precision Header+"
+      }
+    ],
+    "紧逼好手+": [
+      {
+        "id": 2570,
+        "eaId": "2785",
+        "en": "Press Proven+"
+      }
+    ],
+    "维京划船": [
+      {
+        "id": 2716,
+        "eaId": "2912",
+        "en": "Viking Row [SP+ 5]"
+      }
+    ],
+    "维京划船 [SP+ 5]": [
+      {
+        "id": 2716,
+        "eaId": "2912",
+        "en": "Viking Row [SP+ 5]"
+      }
+    ],
+    "苦干者": [
+      {
+        "id": 2729,
+        "eaId": "2928",
+        "en": "Grafter"
+      }
+    ],
+    "英超 Barclaysmen：宝刀未老": [
+      {
+        "id": 2732,
+        "eaId": "2932",
+        "en": "PL Barclaysmen: Still Got It"
+      }
+    ],
+    "莫西干魔法": [
+      {
+        "id": 2721,
+        "eaId": "2921",
+        "en": "Mohawk Magic [SP 16]"
+      }
+    ],
+    "莫西干魔法 [SP 16]": [
+      {
+        "id": 2721,
+        "eaId": "2921",
+        "en": "Mohawk Magic [SP 16]"
+      }
+    ],
+    "蓝色比赛星火": [
+      {
+        "id": 2737,
+        "eaId": "2938",
+        "en": "Blue Match Spark"
+      }
+    ],
+    "蓝色经典箭头旋转": [
+      {
+        "id": 2738,
+        "eaId": "2937",
+        "en": "Blue Classic Arrow Spin"
+      }
+    ],
+    "训练营进化入门": [
+      {
+        "id": 2490,
+        "eaId": "2699",
+        "en": "Intro to Training Camp EVOs"
+      }
+    ],
+    "诡术师+": [
+      {
+        "id": 2588,
+        "eaId": "2781",
+        "en": "Trickster+"
+      }
+    ],
+    "赛季天梯卓越": [
+      {
+        "id": 2614,
+        "eaId": "2821",
+        "en": "Season Ladder Excellence [SP 27]"
+      },
+      {
+        "id": 2720,
+        "eaId": "2905",
+        "en": "Season Ladder Excellence [SP 27]"
+      }
+    ],
+    "赛季天梯卓越 [SP 27]": [
+      {
+        "id": 2614,
+        "eaId": "2821",
+        "en": "Season Ladder Excellence [SP 27]"
+      },
+      {
+        "id": 2720,
+        "eaId": "2905",
+        "en": "Season Ladder Excellence [SP 27]"
+      }
+    ],
+    "跟防+": [
+      {
+        "id": 2587,
+        "eaId": "2780",
+        "en": "Jockey+"
+      }
+    ],
+    "路线进化入门": [
+      {
+        "id": 2488,
+        "eaId": "2698",
+        "en": "Intro to Pathway Evolutions"
+      }
+    ],
+    "边路大师": [
+      {
+        "id": 2607,
+        "eaId": "2807",
+        "en": "Flank Masterclass [SP+ 22]"
+      }
+    ],
+    "边路大师 [SP+ 22]": [
+      {
+        "id": 2607,
+        "eaId": "2807",
+        "en": "Flank Masterclass [SP+ 22]"
+      }
+    ],
+    "进化入门": [
+      {
+        "id": 2491,
+        "eaId": "2695",
+        "en": "Intro to Evolutions"
+      }
+    ],
+    "远距离传球+": [
+      {
+        "id": 2563,
+        "eaId": "2796",
+        "en": "Long Ball Pass+"
+      }
+    ],
+    "远距离出击+": [
+      {
+        "id": 2579,
+        "eaId": "2798",
+        "en": "Far Reach+"
+      }
+    ],
+    "远距离抛球+": [
+      {
+        "id": 2573,
+        "eaId": "2768",
+        "en": "Far Throw+"
+      }
+    ],
+    "远距离界外球+": [
+      {
+        "id": 2568,
+        "eaId": "2783",
+        "en": "Long Throw+"
+      }
+    ],
+    "通道掌控": [
+      {
+        "id": 2615,
+        "eaId": "2810",
+        "en": "Corridor Control [SP+ 5]"
+      }
+    ],
+    "通道掌控 [SP+ 5]": [
+      {
+        "id": 2615,
+        "eaId": "2810",
+        "en": "Corridor Control [SP+ 5]"
+      }
+    ],
+    "重量级终结者": [
+      {
+        "id": 2722,
+        "eaId": "2922",
+        "en": "Heavyweight Finisher [SP 7]"
+      }
+    ],
+    "重量级终结者 [SP 7]": [
+      {
+        "id": 2722,
+        "eaId": "2922",
+        "en": "Heavyweight Finisher [SP 7]"
+      }
+    ],
+    "锋芒内切": [
+      {
+        "id": 2677,
+        "eaId": "2873",
+        "en": "Cutting Edge"
+      }
+    ],
+    "门将角色++": [
+      {
+        "id": 2513,
+        "eaId": "2727",
+        "en": "GK Roles++"
+      }
+    ],
+    "雷霆一击": [
+      {
+        "id": 2696,
+        "eaId": "2898",
+        "en": "Struck by Lightning"
+      }
+    ],
+    "雷霆出击普通徽章": [
+      {
+        "id": 2680,
+        "eaId": "2879",
+        "en": "Thunderstruck Regular Badge"
+      }
+    ],
+    "雷霆出击普通队徽": [
+      {
+        "id": 2697,
+        "eaId": "2897",
+        "en": "Thunderstruck Regular Badge"
+      }
+    ],
+    "雷霆出击高级徽章": [
+      {
+        "id": 2674,
+        "eaId": "2877",
+        "en": "Thunderstruck Premium Badge"
+      },
+      {
+        "id": 2678,
+        "eaId": "2874",
+        "en": "Thunderstruck Premium Badge"
+      },
+      {
+        "id": 2681,
+        "eaId": "2882",
+        "en": "Thunderstruck Premium Badge"
+      },
+      {
+        "id": 2709,
+        "eaId": "2914",
+        "en": "Thunderstruck Premium Badge"
+      }
+    ],
+    "震慑全场": [
+      {
+        "id": 2707,
+        "eaId": "2916",
+        "en": "Shock & Awe"
+      }
+    ],
+    "预判": [
+      {
+        "id": 2629,
+        "eaId": "2831",
+        "en": "Anticipate"
+      }
+    ],
+    "预判+": [
+      {
+        "id": 2593,
+        "eaId": "2795",
+        "en": "Anticipate+"
+      }
+    ],
+    "颠覆者+": [
+      {
+        "id": 2585,
+        "eaId": "2794",
+        "en": "Gamechanger+"
+      },
+      {
+        "id": 2719,
+        "eaId": "2924",
+        "en": "Gamechanger+ [SP 28]"
+      }
+    ],
+    "颠覆者+ [SP 28]": [
+      {
+        "id": 2719,
+        "eaId": "2924",
+        "en": "Gamechanger+ [SP 28]"
+      }
+    ],
+    "黄色闪电": [
+      {
+        "id": 2682,
+        "eaId": "2875",
+        "en": "Yellow Lightning"
+      },
+      {
+        "id": 2704,
+        "eaId": "2911",
+        "en": "Yellow Lightning"
+      }
+    ],
+    "黏合剂还是天才": [
+      {
+        "id": 2611,
+        "eaId": "2823",
+        "en": "Glue or Genius [SP 28]"
+      }
+    ],
+    "黏合剂还是天才 [SP 28]": [
+      {
+        "id": 2611,
+        "eaId": "2823",
+        "en": "Glue or Genius [SP 28]"
+      }
+    ]
+  }
+}
