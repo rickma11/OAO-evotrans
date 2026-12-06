@@ -1,6 +1,6 @@
 {
   "ver": 27,
-  "generated_at": 1796565048,
+  "generated_at": 1796580346,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
   "count": 139,
   "map": {
@@ -352,6 +352,13 @@
         "en": "CDM Roles++"
       }
     ],
+    "固若金汤": [
+      {
+        "id": 2739,
+        "eaId": "2940",
+        "en": "Safe as Houses"
+      }
+    ],
     "场上指挥官": [
       {
         "id": 2679,
@@ -481,13 +488,6 @@
         "id": 2595,
         "eaId": "2801",
         "en": "Technical+"
-      }
-    ],
-    "抢断与遏制": [
-      {
-        "id": 2708,
-        "eaId": "2913",
-        "en": "Claim and Contain"
       }
     ],
     "拦截+": [
@@ -958,11 +958,6 @@
       {
         "id": 2681,
         "eaId": "2882",
-        "en": "Thunderstruck Premium Badge"
-      },
-      {
-        "id": 2709,
-        "eaId": "2914",
         "en": "Thunderstruck Premium Badge"
       }
     ],
