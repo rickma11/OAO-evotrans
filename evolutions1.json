@@ -5447,12 +5447,6 @@
     "source": "高级通行证"
   },
   {
-    "name": "Quiet Genius",
-    "CN": "低调天才",
-    "timestamp": 1796289581794,
-    "source": "高级通行证"
-  },
-  {
     "name": "HOF Talisman",
     "CN": "名人堂核心",
     "timestamp": 1796303757573,
@@ -5463,12 +5457,6 @@
     "name": "Mohawk Magic",
     "CN": "莫霍克魔力",
     "timestamp": 1796288327463,
-    "source": "通行证"
-  },
-  {
-    "name": "Heavyweight Finisher",
-    "CN": "重量级终结者",
-    "timestamp": 1796288350366,
     "source": "通行证"
   },
   {
@@ -5646,5 +5634,12 @@
     "timestamp": 1796580933105,
     "source": "进化",
     "futgg_id": "2739"
+  },
+  {
+    "name": "Proper Glow Up",
+    "CN": "突飞猛进",
+    "timestamp": 1796696741114,
+    "source": "训练营",
+    "futgg_id": "2740"
   }
 ]

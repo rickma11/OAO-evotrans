@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1796580346,
+  "generated_at": 1796666756,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 139,
+  "count": 137,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -621,25 +621,11 @@
         "en": "Rapid+ [SP+ 28]"
       }
     ],
-    "灵巧操盘手": [
-      {
-        "id": 2672,
-        "eaId": "2883",
-        "en": "Slick Operator"
-      }
-    ],
     "瓶中闪电": [
       {
         "id": 2710,
         "eaId": "2918",
         "en": "Lightning in a Bottle"
-      }
-    ],
-    "电光之翼": [
-      {
-        "id": 2698,
-        "eaId": "2906",
-        "en": "Galvanic Wing"
       }
     ],
     "瞬间提速": [
@@ -661,6 +647,13 @@
         "id": 2683,
         "eaId": "2872",
         "en": "Pocket Watcher"
+      }
+    ],
+    "突飞猛进": [
+      {
+        "id": 2740,
+        "eaId": "2941",
+        "en": "Proper Glow Up"
       }
     ],
     "第 2 赛季徽章": [
@@ -921,13 +914,6 @@
         "id": 2513,
         "eaId": "2727",
         "en": "GK Roles++"
-      }
-    ],
-    "雷霆一击": [
-      {
-        "id": 2696,
-        "eaId": "2898",
-        "en": "Struck by Lightning"
       }
     ],
     "雷霆出击普通徽章": [
