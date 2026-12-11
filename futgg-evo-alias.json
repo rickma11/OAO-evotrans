@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1796666756,
+  "generated_at": 1796953715,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 137,
+  "count": 105,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -79,62 +79,6 @@
         "en": "Tiki Taka+"
       }
     ],
-    "Ultimate Scream": [
-      {
-        "id": 2612,
-        "eaId": "2819",
-        "en": "Ultimate Scream [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream [SP+ 26]": [
-      {
-        "id": 2612,
-        "eaId": "2819",
-        "en": "Ultimate Scream [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream 复古 17": [
-      {
-        "id": 2613,
-        "eaId": "2820",
-        "en": "Ultimate Scream Retro 17 [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream 复古 17 [SP+ 26]": [
-      {
-        "id": 2613,
-        "eaId": "2820",
-        "en": "Ultimate Scream Retro 17 [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream 复古 19": [
-      {
-        "id": 2617,
-        "eaId": "2817",
-        "en": "Ultimate Scream Retro 19 [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream 复古 19 [SP+ 26]": [
-      {
-        "id": 2617,
-        "eaId": "2817",
-        "en": "Ultimate Scream Retro 19 [SP+ 26]"
-      }
-    ],
-    "Ultimate Scream 复古 20": [
-      {
-        "id": 2618,
-        "eaId": "2818",
-        "en": "Ultimate Scream Retro 20 [SP 27]"
-      }
-    ],
-    "Ultimate Scream 复古 20 [SP 27]": [
-      {
-        "id": 2618,
-        "eaId": "2818",
-        "en": "Ultimate Scream Retro 20 [SP 27]"
-      }
-    ],
     "中前卫角色++": [
       {
         "id": 2512,
@@ -149,20 +93,6 @@
         "en": "CB Roles++"
       }
     ],
-    "中场转盘": [
-      {
-        "id": 2605,
-        "eaId": "2804",
-        "en": "Midfield Roundabout [SP+ 26]"
-      }
-    ],
-    "中场转盘 [SP+ 26]": [
-      {
-        "id": 2605,
-        "eaId": "2804",
-        "en": "Midfield Roundabout [SP+ 26]"
-      }
-    ],
     "传中没收者+": [
       {
         "id": 2574,
@@ -175,13 +105,6 @@
         "id": 2726,
         "eaId": "2899",
         "en": "Get It in the Mixer"
-      }
-    ],
-    "位置卓越": [
-      {
-        "id": 2693,
-        "eaId": "2894",
-        "en": "Positional Excellence"
       }
     ],
     "低调天才": [
@@ -226,20 +149,6 @@
         "en": "Quick Step+"
       }
     ],
-    "冷血还是技术？": [
-      {
-        "id": 2620,
-        "eaId": "2805",
-        "en": "Clinical or Technical? [SP+ 28]"
-      }
-    ],
-    "冷血还是技术？ [SP+ 28]": [
-      {
-        "id": 2620,
-        "eaId": "2805",
-        "en": "Clinical or Technical? [SP+ 28]"
-      }
-    ],
     "切入传球+": [
       {
         "id": 2596,
@@ -266,27 +175,6 @@
         "id": 2509,
         "eaId": "2720",
         "en": "ST Roles++"
-      }
-    ],
-    "半导体": [
-      {
-        "id": 2702,
-        "eaId": "2917",
-        "en": "Semiconductor"
-      }
-    ],
-    "双重身份": [
-      {
-        "id": 2616,
-        "eaId": "2811",
-        "en": "Dual Identity [SP+ 14]"
-      }
-    ],
-    "双重身份 [SP+ 14]": [
-      {
-        "id": 2616,
-        "eaId": "2811",
-        "en": "Dual Identity [SP+ 14]"
       }
     ],
     "可重复进化入门": [
@@ -359,13 +247,6 @@
         "en": "Safe as Houses"
       }
     ],
-    "场上指挥官": [
-      {
-        "id": 2679,
-        "eaId": "2878",
-        "en": "Field General"
-      }
-    ],
     "坚持不懈+": [
       {
         "id": 2575,
@@ -432,6 +313,13 @@
         "id": 2529,
         "eaId": "2709",
         "en": "Closed Beta Participation Badge"
+      }
+    ],
+    "小王子": [
+      {
+        "id": 2741,
+        "eaId": "2948",
+        "en": "The Little Prince"
       }
     ],
     "左前卫角色++": [
@@ -567,13 +455,6 @@
         "en": "Dead Ball+"
       }
     ],
-    "沉着拦截者": [
-      {
-        "id": 2606,
-        "eaId": "2806",
-        "en": "Composed Stopper"
-      }
-    ],
     "注定辉煌普通徽章": [
       {
         "id": 2530,
@@ -586,20 +467,6 @@
         "id": 2576,
         "eaId": "2771",
         "en": "Slide Tackle+"
-      }
-    ],
-    "潘普洛纳斗志": [
-      {
-        "id": 2608,
-        "eaId": "2824",
-        "en": "Pamplona Grit [SP 16]"
-      }
-    ],
-    "潘普洛纳斗志 [SP 16]": [
-      {
-        "id": 2608,
-        "eaId": "2824",
-        "en": "Pamplona Grit [SP 16]"
       }
     ],
     "灵动迅捷+": [
@@ -619,20 +486,6 @@
         "id": 2717,
         "eaId": "2915",
         "en": "Rapid+ [SP+ 28]"
-      }
-    ],
-    "瓶中闪电": [
-      {
-        "id": 2710,
-        "eaId": "2918",
-        "en": "Lightning in a Bottle"
-      }
-    ],
-    "瞬间提速": [
-      {
-        "id": 2675,
-        "eaId": "2880",
-        "en": "Zero to Sixty"
       }
     ],
     "空中堡垒+": [
@@ -656,18 +509,11 @@
         "en": "Proper Glow Up"
       }
     ],
-    "第 2 赛季徽章": [
+    "突飞猛进指挥官": [
       {
-        "id": 2619,
-        "eaId": "2816",
-        "en": "Season 2 Badge [SP 27]"
-      }
-    ],
-    "第 2 赛季徽章 [SP 27]": [
-      {
-        "id": 2619,
-        "eaId": "2816",
-        "en": "Season 2 Badge [SP 27]"
+        "id": 2742,
+        "eaId": "2949",
+        "en": "Glow-Up General"
       }
     ],
     "第 3 赛季徽章": [
@@ -692,11 +538,6 @@
       }
     ],
     "粉色闪电": [
-      {
-        "id": 2676,
-        "eaId": "2881",
-        "en": "Pink Lightning"
-      },
       {
         "id": 2703,
         "eaId": "2910",
@@ -789,22 +630,12 @@
     ],
     "赛季天梯卓越": [
       {
-        "id": 2614,
-        "eaId": "2821",
-        "en": "Season Ladder Excellence [SP 27]"
-      },
-      {
         "id": 2720,
         "eaId": "2905",
         "en": "Season Ladder Excellence [SP 27]"
       }
     ],
     "赛季天梯卓越 [SP 27]": [
-      {
-        "id": 2614,
-        "eaId": "2821",
-        "en": "Season Ladder Excellence [SP 27]"
-      },
       {
         "id": 2720,
         "eaId": "2905",
@@ -823,20 +654,6 @@
         "id": 2488,
         "eaId": "2698",
         "en": "Intro to Pathway Evolutions"
-      }
-    ],
-    "边路大师": [
-      {
-        "id": 2607,
-        "eaId": "2807",
-        "en": "Flank Masterclass [SP+ 22]"
-      }
-    ],
-    "边路大师 [SP+ 22]": [
-      {
-        "id": 2607,
-        "eaId": "2807",
-        "en": "Flank Masterclass [SP+ 22]"
       }
     ],
     "进化入门": [
@@ -874,20 +691,6 @@
         "en": "Long Throw+"
       }
     ],
-    "通道掌控": [
-      {
-        "id": 2615,
-        "eaId": "2810",
-        "en": "Corridor Control [SP+ 5]"
-      }
-    ],
-    "通道掌控 [SP+ 5]": [
-      {
-        "id": 2615,
-        "eaId": "2810",
-        "en": "Corridor Control [SP+ 5]"
-      }
-    ],
     "重量级终结者": [
       {
         "id": 2722,
@@ -914,44 +717,6 @@
         "id": 2513,
         "eaId": "2727",
         "en": "GK Roles++"
-      }
-    ],
-    "雷霆出击普通徽章": [
-      {
-        "id": 2680,
-        "eaId": "2879",
-        "en": "Thunderstruck Regular Badge"
-      }
-    ],
-    "雷霆出击普通队徽": [
-      {
-        "id": 2697,
-        "eaId": "2897",
-        "en": "Thunderstruck Regular Badge"
-      }
-    ],
-    "雷霆出击高级徽章": [
-      {
-        "id": 2674,
-        "eaId": "2877",
-        "en": "Thunderstruck Premium Badge"
-      },
-      {
-        "id": 2678,
-        "eaId": "2874",
-        "en": "Thunderstruck Premium Badge"
-      },
-      {
-        "id": 2681,
-        "eaId": "2882",
-        "en": "Thunderstruck Premium Badge"
-      }
-    ],
-    "震慑全场": [
-      {
-        "id": 2707,
-        "eaId": "2916",
-        "en": "Shock & Awe"
       }
     ],
     "预判": [
@@ -989,28 +754,9 @@
     ],
     "黄色闪电": [
       {
-        "id": 2682,
-        "eaId": "2875",
-        "en": "Yellow Lightning"
-      },
-      {
         "id": 2704,
         "eaId": "2911",
         "en": "Yellow Lightning"
-      }
-    ],
-    "黏合剂还是天才": [
-      {
-        "id": 2611,
-        "eaId": "2823",
-        "en": "Glue or Genius [SP 28]"
-      }
-    ],
-    "黏合剂还是天才 [SP 28]": [
-      {
-        "id": 2611,
-        "eaId": "2823",
-        "en": "Glue or Genius [SP 28]"
       }
     ]
   }
