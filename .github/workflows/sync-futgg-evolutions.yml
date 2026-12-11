@@ -41,9 +41,19 @@ name: Sync fut.gg evolutions (dictionary)
 #
 # cron-job.org 配置：
 #   POST https://api.github.com/repos/rickma11/OAO-evotrans/actions/workflows/sync-futgg-evolutions.yml/dispatches
-#   body: {"ref":"main"}
+#   body: {"ref":"main","inputs":{"fc_ver":"27"}}   ← inputs.fc_ver 可带（见下方 2026-12-11 说明）
 #   Header: Authorization: Bearer <PAT>   （PAT 需 Actions:write）
 #   时区 Asia/Shanghai，建议每日 04:30
+#
+# ⚠️ 2026-12-11：cron-job.org 报 422「Unprocessable Entity」根因与修法
+#   现象：cron-job.org 侧「测试运行」报 422，定时任务自 2026-12-08 18:05 起再无一次 run。
+#   根因：cron 请求体带了 inputs.fc_ver，但本 workflow 原先**没定义任何 input**
+#         ⇒ GitHub API 校验失败 ⇒ 422
+#         （服务端原文：Unexpected inputs provided: ["fc_ver"]）
+#   修法：本 workflow 增加 fc_ver input（默认 '27'）并接到脚本 --ver
+#         ⇒ 既有 cron-job.org 配置**无需改动**即可直接跑通；
+#           若想用最简 body，改成 {"ref":"main"} 同样有效（fc_ver 缺省走 27）。
+#   实测：body 带 inputs.fc_ver → 422；body 仅 {"ref":"main"} → HTTP 204。
 #
 # 依赖仓库 Secret：
 #   GITEE_TOKEN  Gitee 私人令牌（需 projects 读 + repos 写权限）
@@ -54,6 +64,17 @@ name: Sync fut.gg evolutions (dictionary)
 
 on:
   workflow_dispatch:
+    # ⚠️ 2026-12-11 修 422：cron-job.org 的请求体带了 inputs.fc_ver，
+    #   而本 workflow 原先**没定义任何 input** ⇒ GitHub API 直接 422
+    #   （"Unexpected inputs provided: [\"fc_ver\"]"）⇒ 定时任务全部失败、
+    #   自 2026-12-08 18:05 起再无一次 run。
+    #   ⇒ 定义这个 input，让既有 cron-job.org 配置（body 含 inputs.fc_ver）
+    #     直接可用，无需用户改网页；同时把版本真正接到脚本的 --ver 上。
+    inputs:
+      fc_ver:
+        description: 'FC 主版本（默认 27）'
+        type: string
+        default: '27'
 
 permissions:
   contents: read
@@ -114,7 +135,7 @@ jobs:
 
       - name: Sync fut.gg evolutions
         run: |
-          python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json --alias-out futgg-evo-alias.json
+          python3 scripts/sync_futgg_evolutions.py --ver "${{ github.event.inputs.fc_ver || '27' }}" --apply --dict evolutions1.json --alias-out futgg-evo-alias.json
 
       # 判定有无新增：与 Gitee 基准快照做「语义比对」（忽略缩进/尾换行差异）
       - name: Detect changes
@@ -190,7 +211,7 @@ jobs:
             git reset --hard FETCH_HEAD
             cp "$RUNNER_TEMP/gitee_evolutions1.json" evolutions1.json
             # 用最新基准重跑同步（幂等：基准已是最新，不会重复新增）
-            if ! python3 scripts/sync_futgg_evolutions.py --apply --dict evolutions1.json --alias-out futgg-evo-alias.json; then
+            if ! python3 scripts/sync_futgg_evolutions.py --ver "${{ github.event.inputs.fc_ver || '27' }}" --apply --dict evolutions1.json --alias-out futgg-evo-alias.json; then
               echo "ERROR: 同步脚本执行失败，中止推送"
               exit 1
             fi

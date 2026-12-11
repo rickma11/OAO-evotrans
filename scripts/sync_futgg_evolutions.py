@@ -195,6 +195,29 @@ def strip_evo_suffix(s):
     return re.sub(r"\s*\[[^\]]+\]$", "", str(s or "")).strip()
 
 
+def name_keys(s):
+    """英文名的「匹配键集合」：原名 + 裸名（去掉末尾方括号后缀）。
+
+    背景（2026-12-11 修）：fut.gg 的进化名带通行证后缀
+    （`Season 3 Badge [SP 27]`、`Gamechanger+ [SP 28]`），而 Gitee 词典侧
+    按**纯名**录入（`Season 3 Badge`、`Gamechanger+`）⇒ 同一个进化两边
+    名字对不上 ⇒ diff_dict 会把它判成「未录入」而**重复追加**一条带后缀的
+    副本，词典越滚越臃肿。
+
+    ⇒ 匹配时用「原名 + 裸名」两个键，任一命中即视为已录入。
+    端上 eafc-miniapp/utils/evolutions.js#evolutionNameZh 是同一口径
+    （①全名精确 ②剥后缀再查），两端保持一致。
+    """
+    raw = str(s or "").strip()
+    if not raw:
+        return set()
+    keys = {norm_name(raw)}
+    bare = strip_evo_suffix(raw)
+    if bare:
+        keys.add(norm_name(bare))
+    return keys
+
+
 def load_dict(path):
     with open(path, "rb") as f:
         raw = f.read().decode("utf-8-sig")
@@ -242,7 +265,9 @@ def diff_dict(dict_data, evolutions, zh_map, name_to_id):
     for it in dict_data:
         nm = it.get("name")
         if nm:
-            have_names.add(norm_name(nm))
+            # 2026-12-11：收录「原名 + 裸名」两个键 ⇒ Gitee 纯名条能匹配
+            # fut.gg 的带后缀名，避免同一进化被重复追加。
+            have_names |= name_keys(nm)
         fid = it.get("futgg_id")
         if fid not in (None, ""):
             have_ids.add(str(fid))
@@ -254,8 +279,8 @@ def diff_dict(dict_data, evolutions, zh_map, name_to_id):
         ename = (e.get("name") or "").strip()
         if not ename or eid is None:
             continue
-        # 已录入判定：英文名命中 或 futgg_id 命中 → 一律不动
-        if norm_name(ename) in have_names or str(eid) in have_ids:
+        # 已录入判定：英文名命中（含裸名等价）或 futgg_id 命中 → 一律不动
+        if (name_keys(ename) & have_names) or str(eid) in have_ids:
             skipped += 1
             continue
         eaid = str(e.get("eaId") or "")
@@ -267,7 +292,7 @@ def diff_dict(dict_data, evolutions, zh_map, name_to_id):
             "source": "",
             "futgg_id": str(eid),
         })
-        have_names.add(norm_name(ename))
+        have_names |= name_keys(ename)
         have_ids.add(str(eid))
 
     # 按 id 排序，追加在尾部时顺序稳定
@@ -410,6 +435,44 @@ def alias_map_unchanged(path, alias):
 
 # ---------------------------------------------------------------- 主流程
 
+
+# ---------------- 自测（2026-12-11）----------------
+def _selftest():
+    """验证 name_keys 的裸名等价匹配：既不漏录、也不误合并不同 id 的同名进化。"""
+    cases = [
+        # (词典已有条目, fut.gg 条目, 应否新增)
+        ([{"name": "Season 3 Badge", "CN": "第 3 赛季徽章", "futgg_id": "2715"}],
+         {"id": 2715, "name": "Season 3 Badge [SP 27]", "eaId": "2904"}, False),
+        # 同一条进化的带后缀变体（id 不同但裸名相同）⇒ 不重复追加
+        ([{"name": "Season 3 Badge", "CN": "第 3 赛季徽章", "futgg_id": "2715"}],
+         {"id": 2720, "name": "Season 3 Badge [SP 27]", "eaId": "2904"}, False),
+        # ⚠️ 反例：裸名**不同**的进化 ⇒ 必须当作新条目追加（不得误合并）
+        ([{"name": "Season 3 Badge", "CN": "第 3 赛季徽章", "futgg_id": "2715"}],
+         {"id": 2721, "name": "Season Ladder Excellence [SP 27]", "eaId": "2905"}, True),
+        ([{"name": "Gamechanger+", "CN": "颠覆者+", "futgg_id": "2719"}],
+         {"id": 2585, "name": "Gamechanger+", "eaId": "0"}, False),
+        # 真正的新进化：词典里完全没有 → 必须新增
+        ([{"name": "Season 3 Badge", "CN": "第 3 赛季徽章", "futgg_id": "2715"}],
+         {"id": 9999, "name": "Brand New Evo", "eaId": "9999"}, True),
+        # 中文名带后缀、英文名带后缀，但词典有裸名条 → 不重复追加
+        ([{"name": "Heavyweight Finisher", "CN": "重量级终结者"}],
+         {"id": 2722, "name": "Heavyweight Finisher [SP 7]", "eaId": "2922"}, False),
+        # 词典只有带后缀的条，fut.gg 给裸名 → 也不重复追加
+        ([{"name": "Heavyweight Finisher [SP 7]", "CN": "重量级终结者"}],
+         {"id": 2722, "name": "Heavyweight Finisher", "eaId": "2922"}, False),
+    ]
+    ok = 0
+    for i, (dic, evo, expect_add) in enumerate(cases):
+        got, _ = diff_dict(dic, [evo], {}, {})
+        added = len(got) > 0
+        status = "PASS" if added == expect_add else "FAIL"
+        if added == expect_add:
+            ok += 1
+        print("  [%s] #%d name=%r expect_add=%s got=%s" % (status, i + 1, evo["name"], expect_add, added))
+    print("  自测 %d/%d 通过" % (ok, len(cases)))
+    return ok == len(cases)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="从 fut.gg 抓取进化词条，增量录入 OAO 进化词典")
@@ -429,6 +492,9 @@ def main():
     ap.add_argument("--no-backfill", action="store_true", help="不给已有条目回填 futgg_id")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+
+    if os.environ.get("EVO_SELFTEST") == "1":
+        return 0 if _selftest() else 1
 
     proxy = None if args.no_proxy else args.proxy
     fetcher = Fetcher(ver=args.ver, proxy=proxy, verbose=not args.quiet)
