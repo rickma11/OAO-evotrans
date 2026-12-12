@@ -5190,8 +5190,8 @@
   },
   {
     "name": "Static Charge",
-    "CN": "静电充能",
-    "timestamp": 1795213153307,
+    "CN": "静电荷",
+    "timestamp": 1797050849224,
     "source": "进化",
     "futgg_id": "2685"
   },
@@ -5658,16 +5658,58 @@
   },
   {
     "name": "Tight-Space Terror",
-    "CN": "",
-    "timestamp": 1797012367467,
-    "source": "",
+    "CN": "狭小空间梦魇",
+    "timestamp": 1797050625878,
+    "source": "进化",
     "futgg_id": "2743"
   },
   {
     "name": "Pentapichichi",
-    "CN": "",
-    "timestamp": 1797012367467,
-    "source": "",
+    "CN": "五连皮奇奇",
+    "timestamp": 1797050391978,
+    "source": "墨超联-全球舞台任务",
     "futgg_id": "2750"
+  },
+  {
+    "name": "Full Overload",
+    "CN": "全面超载",
+    "timestamp": 1797050705756,
+    "source": "商城包",
+    "futgg_id": "2744"
+  },
+  {
+    "name": "High Voltage",
+    "CN": "高电压",
+    "timestamp": 1797050737827,
+    "source": "商城包",
+    "futgg_id": "2745"
+  },
+  {
+    "name": "Static Charge",
+    "CN": "静电荷",
+    "timestamp": 1797050843434,
+    "source": "商城包",
+    "futgg_id": "2746"
+  },
+  {
+    "name": "Galvanic Wing",
+    "CN": "电光之翼",
+    "timestamp": 1797050886912,
+    "source": "商城包",
+    "futgg_id": "2747"
+  },
+  {
+    "name": "Forked Lightning",
+    "CN": "叉状闪电",
+    "timestamp": 1797061192704,
+    "source": "商城包",
+    "futgg_id": "2748"
+  },
+  {
+    "name": "Struck by Lightning",
+    "CN": "雷霆一击",
+    "timestamp": 1797050938768,
+    "source": "商城包",
+    "futgg_id": "2749"
   }
 ]

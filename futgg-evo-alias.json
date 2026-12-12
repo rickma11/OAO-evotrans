@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1797012367,
+  "generated_at": 1797026754,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 104,
+  "count": 113,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -16,6 +16,13 @@
         "id": 2624,
         "eaId": "2814",
         "en": "Batigol Precision"
+      }
+    ],
+    "FC Pro 竞争者徽章": [
+      {
+        "id": 2751,
+        "eaId": "2951",
+        "en": "FC Pro Competitor Badge"
       }
     ],
     "FUT 名人堂普通徽章": [
@@ -58,6 +65,13 @@
         "id": 2735,
         "eaId": "2936",
         "en": "PL Barclaysmen Premium Badge"
+      }
+    ],
+    "Pentapichichi": [
+      {
+        "id": 2750,
+        "eaId": "2950",
+        "en": "Pentapichichi"
       }
     ],
     "Studge 摇摆舞": [
@@ -149,6 +163,13 @@
         "en": "Quick Step+"
       }
     ],
+    "全面过载": [
+      {
+        "id": 2744,
+        "eaId": "2947",
+        "en": "Full Overload"
+      }
+    ],
     "切入传球+": [
       {
         "id": 2596,
@@ -175,6 +196,13 @@
         "id": 2509,
         "eaId": "2720",
         "en": "ST Roles++"
+      }
+    ],
+    "叉状闪电": [
+      {
+        "id": 2748,
+        "eaId": "2943",
+        "en": "Forked Lightning"
       }
     ],
     "可重复进化入门": [
@@ -481,6 +509,20 @@
         "en": "Rapid+ [SP+ 28]"
       }
     ],
+    "狭小空间梦魇": [
+      {
+        "id": 2743,
+        "eaId": "2953",
+        "en": "Tight-Space Terror"
+      }
+    ],
+    "电流边路": [
+      {
+        "id": 2747,
+        "eaId": "2944",
+        "en": "Galvanic Wing"
+      }
+    ],
     "空中堡垒+": [
       {
         "id": 2582,
@@ -712,6 +754,20 @@
         "en": "GK Roles++"
       }
     ],
+    "闪电击中": [
+      {
+        "id": 2749,
+        "eaId": "2942",
+        "en": "Struck by Lightning"
+      }
+    ],
+    "静电": [
+      {
+        "id": 2746,
+        "eaId": "2945",
+        "en": "Static Charge"
+      }
+    ],
     "预判": [
       {
         "id": 2629,
@@ -743,6 +799,13 @@
         "id": 2719,
         "eaId": "2924",
         "en": "Gamechanger+ [SP 28]"
+      }
+    ],
+    "高压电": [
+      {
+        "id": 2745,
+        "eaId": "2946",
+        "en": "High Voltage"
       }
     ],
     "黄色闪电": [
