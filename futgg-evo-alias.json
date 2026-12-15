@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1797271556,
+  "generated_at": 1797357950,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 114,
+  "count": 112,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -23,20 +23,6 @@
         "id": 2751,
         "eaId": "2951",
         "en": "FC Pro Competitor Badge"
-      }
-    ],
-    "FUT 名人堂普通徽章": [
-      {
-        "id": 2663,
-        "eaId": "2862",
-        "en": "Hall of FUT Regular Badge"
-      }
-    ],
-    "FUT 名人堂高级徽章": [
-      {
-        "id": 2662,
-        "eaId": "2861",
-        "en": "Hall of FUT Premium Badge"
       }
     ],
     "La Pausa": [
@@ -67,22 +53,10 @@
         "en": "Pentapichichi"
       }
     ],
-    "Studge 摇摆舞": [
-      {
-        "id": 2736,
-        "eaId": "2939",
-        "en": "Studge Shuffle"
-      }
-    ],
     "Tiki Taka+": [
       {
         "id": 2583,
         "eaId": "2792",
-        "en": "Tiki Taka+"
-      },
-      {
-        "id": 2733,
-        "eaId": "2933",
         "en": "Tiki Taka+"
       }
     ],
@@ -703,6 +677,13 @@
         "id": 2752,
         "eaId": "2954",
         "en": "Wingback Workshop"
+      }
+    ],
+    "边路狂欢": [
+      {
+        "id": 2756,
+        "eaId": "2958",
+        "en": "Flank Festivities"
       }
     ],
     "进化入门": [
