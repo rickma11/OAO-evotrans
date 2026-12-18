@@ -5729,22 +5729,22 @@
   {
     "name": "Flank Festivities",
     "CN": "边路狂欢",
-    "timestamp": 1797357950399,
-    "source": "",
+    "timestamp": 1797575218971,
+    "source": "进化",
     "futgg_id": "2756"
   },
   {
     "name": "Clean Sheet Lab",
     "CN": "零封实验室",
-    "timestamp": 1797444366362,
-    "source": "",
+    "timestamp": 1797575195171,
+    "source": "训练营",
     "futgg_id": "2757"
   },
   {
     "name": "Overlap Express",
-    "CN": "",
-    "timestamp": 1797530750054,
-    "source": "",
+    "CN": "套边特快",
+    "timestamp": 1797575212963,
+    "source": "进化",
     "futgg_id": "2758"
   }
 ]
