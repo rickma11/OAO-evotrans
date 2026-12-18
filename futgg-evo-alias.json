@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1797545165,
+  "generated_at": 1797631553,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 111,
+  "count": 116,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -128,6 +128,25 @@
         "id": 2744,
         "eaId": "2947",
         "en": "Full Overload"
+      }
+    ],
+    "冬季外卡高级队徽": [
+      {
+        "id": 2759,
+        "eaId": "2961",
+        "en": "Winter Wildcards Premium Badge"
+      },
+      {
+        "id": 2760,
+        "eaId": "2962",
+        "en": "Winter Wildcards Premium Badge"
+      }
+    ],
+    "冰封后防线 I": [
+      {
+        "id": 2764,
+        "eaId": "2967",
+        "en": "Frozen Backline I"
       }
     ],
     "冷若冰霜": [
@@ -408,6 +427,13 @@
         "en": "Bruiser+"
       }
     ],
+    "暴风雪建筑师": [
+      {
+        "id": 2763,
+        "eaId": "2964",
+        "en": "Blizzard Architect"
+      }
+    ],
     "机械舞": [
       {
         "id": 2723,
@@ -427,6 +453,13 @@
         "id": 2567,
         "eaId": "2789",
         "en": "Acrobatic+"
+      }
+    ],
+    "棱镜之光": [
+      {
+        "id": 2761,
+        "eaId": "2963",
+        "en": "Prism Lights"
       }
     ],
     "步法+": [
@@ -488,6 +521,13 @@
         "id": 2747,
         "eaId": "2944",
         "en": "Galvanic Wing"
+      }
+    ],
+    "磁力球靴": [
+      {
+        "id": 2762,
+        "eaId": "2960",
+        "en": "Magnetic Boot"
       }
     ],
     "空中堡垒+": [
