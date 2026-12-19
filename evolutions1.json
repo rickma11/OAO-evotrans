@@ -5750,29 +5750,29 @@
   {
     "name": "Winter Wildcards Premium Badge",
     "CN": "冬季外卡高级队徽",
-    "timestamp": 1797617165990,
-    "source": "",
+    "timestamp": 1797654349418,
+    "source": "任务",
     "futgg_id": "2759"
   },
   {
     "name": "Magnetic Boot",
     "CN": "磁力球靴",
-    "timestamp": 1797617165990,
-    "source": "",
+    "timestamp": 1797654342314,
+    "source": "深入暴风雪任务",
     "futgg_id": "2762"
   },
   {
     "name": "Blizzard Architect",
     "CN": "暴风雪建筑师",
-    "timestamp": 1797617165990,
-    "source": "",
+    "timestamp": 1797654294229,
+    "source": "进化",
     "futgg_id": "2763"
   },
   {
     "name": "Frozen Backline I",
     "CN": "冰封后防线 I",
-    "timestamp": 1797617165990,
-    "source": "",
+    "timestamp": 1797654299492,
+    "source": "进化",
     "futgg_id": "2764"
   }
 ]
