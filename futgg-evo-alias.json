@@ -1,6 +1,6 @@
 {
   "ver": 27,
-  "generated_at": 1797631553,
+  "generated_at": 1797703567,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
   "count": 116,
   "map": {
@@ -147,6 +147,13 @@
         "id": 2764,
         "eaId": "2967",
         "en": "Frozen Backline I"
+      }
+    ],
+    "冰封狂怒": [
+      {
+        "id": 2766,
+        "eaId": "2968",
+        "en": "Frozen Fury"
       }
     ],
     "冷若冰霜": [
@@ -327,13 +334,6 @@
         "id": 2529,
         "eaId": "2709",
         "en": "Closed Beta Participation Badge"
-      }
-    ],
-    "小王子": [
-      {
-        "id": 2741,
-        "eaId": "2948",
-        "en": "The Little Prince"
       }
     ],
     "左前卫角色++": [
@@ -607,6 +607,13 @@
         "en": "Viking Row [SP+ 5]"
       }
     ],
+    "绿色火焰": [
+      {
+        "id": 2768,
+        "eaId": "2971",
+        "en": "Green Fire"
+      }
+    ],
     "绿色经典箭头旋转": [
       {
         "id": 2754,
@@ -640,20 +647,6 @@
         "id": 2721,
         "eaId": "2921",
         "en": "Mohawk Magic [SP 16]"
-      }
-    ],
-    "蓝色比赛星火": [
-      {
-        "id": 2737,
-        "eaId": "2938",
-        "en": "Blue Match Spark"
-      }
-    ],
-    "蓝色经典箭头旋转": [
-      {
-        "id": 2738,
-        "eaId": "2937",
-        "en": "Blue Classic Arrow Spin"
       }
     ],
     "训练营进化入门": [
@@ -827,6 +820,13 @@
         "id": 2719,
         "eaId": "2924",
         "en": "Gamechanger+ [SP 28]"
+      }
+    ],
+    "飘雪": [
+      {
+        "id": 2767,
+        "eaId": "2972",
+        "en": "Snowfall"
       }
     ],
     "高压电": [

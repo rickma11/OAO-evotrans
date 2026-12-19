@@ -5774,5 +5774,26 @@
     "timestamp": 1797654299492,
     "source": "进化",
     "futgg_id": "2764"
+  },
+  {
+    "name": "Frozen Fury",
+    "CN": "冰封狂怒",
+    "timestamp": 1797703567969,
+    "source": "",
+    "futgg_id": "2766"
+  },
+  {
+    "name": "Snowfall",
+    "CN": "飘雪",
+    "timestamp": 1797703567969,
+    "source": "",
+    "futgg_id": "2767"
+  },
+  {
+    "name": "Green Fire",
+    "CN": "绿色火焰",
+    "timestamp": 1797703567969,
+    "source": "",
+    "futgg_id": "2768"
   }
 ]
