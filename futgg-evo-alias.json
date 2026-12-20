@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1797703567,
+  "generated_at": 1797717952,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 116,
+  "count": 117,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -619,6 +619,13 @@
         "id": 2754,
         "eaId": "2956",
         "en": "Green Classic Arrow Spin"
+      }
+    ],
+    "绿色闪电": [
+      {
+        "id": 2765,
+        "eaId": "2970",
+        "en": "Green Lightning"
       }
     ],
     "苦干者": [
