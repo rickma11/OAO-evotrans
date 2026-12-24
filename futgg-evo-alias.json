@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1798063553,
+  "generated_at": 1798149956,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 119,
+  "count": 123,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -74,6 +74,13 @@
         "en": "Get It in the Mixer"
       }
     ],
+    "位置卓越": [
+      {
+        "id": 2773,
+        "eaId": "2983",
+        "en": "Positional Excellence"
+      }
+    ],
     "低调天才": [
       {
         "id": 2718,
@@ -123,6 +130,13 @@
         "en": "Full Overload"
       }
     ],
+    "冬季外卡普通队徽": [
+      {
+        "id": 2774,
+        "eaId": "2984",
+        "en": "Winter Wildcards Regular Badge"
+      }
+    ],
     "冬季外卡高级队徽": [
       {
         "id": 2759,
@@ -132,6 +146,11 @@
       {
         "id": 2760,
         "eaId": "2962",
+        "en": "Winter Wildcards Premium Badge"
+      },
+      {
+        "id": 2775,
+        "eaId": "2985",
         "en": "Winter Wildcards Premium Badge"
       }
     ],
@@ -168,6 +187,20 @@
         "id": 2766,
         "eaId": "2968",
         "en": "Frozen Fury"
+      }
+    ],
+    "冰霜中流砥柱": [
+      {
+        "id": 2777,
+        "eaId": "2974",
+        "en": "Frostbite Anchor"
+      }
+    ],
+    "冷启动": [
+      {
+        "id": 2776,
+        "eaId": "2976",
+        "en": "Cold Start"
       }
     ],
     "冷若冰霜": [

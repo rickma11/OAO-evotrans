@@ -5429,8 +5429,8 @@
   {
     "name": "Positional Excellence",
     "CN": "位置卓越",
-    "timestamp": 1796281436267,
-    "source": "fut.gg",
+    "timestamp": 1798151216091,
+    "source": "任务",
     "futgg_id": "2693"
   },
   {
@@ -5823,5 +5823,29 @@
     "timestamp": 1798092723350,
     "source": "进化",
     "futgg_id": "2772"
+  },
+  {
+    "name": "Winter Wildcards Regular Badge",
+    "CN": "冬季外卡普通队徽",
+    "timestamp": 1798149956054,
+    "futgg_id": "2774"
+  },
+  {
+    "name": "Cold Start",
+    "CN": "冷启动",
+    "timestamp": 1798149956054,
+    "futgg_id": "2776"
+  },
+  {
+    "name": "Frostbite Anchor",
+    "CN": "冰霜中流砥柱",
+    "timestamp": 1798149956054,
+    "futgg_id": "2777"
+  },
+  {
+    "name": "Positional Excellence",
+    "CN": "位置卓越",
+    "timestamp": 1798151261953,
+    "source": "任务"
   }
 ]
