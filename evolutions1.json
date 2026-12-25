@@ -5848,5 +5848,33 @@
     "timestamp": 1798151261953,
     "source": "任务",
     "futgg_id": "2773"
+  },
+  {
+    "name": "Green Fireworks",
+    "CN": "绿色烟花",
+    "timestamp": 1798221957107,
+    "source": "",
+    "futgg_id": "2778"
+  },
+  {
+    "name": "Sub-Zero Strike",
+    "CN": "严寒零度射门",
+    "timestamp": 1798221957107,
+    "source": "",
+    "futgg_id": "2780"
+  },
+  {
+    "name": "Winter Wind",
+    "CN": "凛冬之风",
+    "timestamp": 1798221957107,
+    "source": "",
+    "futgg_id": "2781"
+  },
+  {
+    "name": "Frozen Backline III",
+    "CN": "冰封后防 III",
+    "timestamp": 1798221957107,
+    "source": "",
+    "futgg_id": "2782"
   }
 ]

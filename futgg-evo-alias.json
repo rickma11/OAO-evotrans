@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1798149956,
+  "generated_at": 1798236359,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 123,
+  "count": 124,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -44,6 +44,13 @@
         "id": 2583,
         "eaId": "2792",
         "en": "Tiki Taka+"
+      }
+    ],
+    "严寒零度射门": [
+      {
+        "id": 2780,
+        "eaId": "2979",
+        "en": "Sub-Zero Strike"
       }
     ],
     "中前卫角色++": [
@@ -135,6 +142,11 @@
         "id": 2774,
         "eaId": "2984",
         "en": "Winter Wildcards Regular Badge"
+      },
+      {
+        "id": 2779,
+        "eaId": "2994",
+        "en": "Winter Wildcards Regular Badge"
       }
     ],
     "冬季外卡高级队徽": [
@@ -175,6 +187,13 @@
         "en": "Frozen Backline II"
       }
     ],
+    "冰封后防 III": [
+      {
+        "id": 2782,
+        "eaId": "2977",
+        "en": "Frozen Backline III"
+      }
+    ],
     "冰封后防线 I": [
       {
         "id": 2764,
@@ -208,6 +227,13 @@
         "id": 2753,
         "eaId": "2957",
         "en": "Ice Cold"
+      }
+    ],
+    "凛冬之风": [
+      {
+        "id": 2781,
+        "eaId": "2980",
+        "en": "Winter Wind"
       }
     ],
     "切入传球+": [
@@ -577,13 +603,6 @@
         "en": "Aerial Fortress+"
       }
     ],
-    "空当猎手": [
-      {
-        "id": 2683,
-        "eaId": "2872",
-        "en": "Pocket Watcher"
-      }
-    ],
     "突飞猛进": [
       {
         "id": 2740,
@@ -652,6 +671,13 @@
         "id": 2768,
         "eaId": "2971",
         "en": "Green Fire"
+      }
+    ],
+    "绿色烟花": [
+      {
+        "id": 2778,
+        "eaId": "2993",
+        "en": "Green Fireworks"
       }
     ],
     "绿色经典箭头旋转": [
@@ -745,13 +771,6 @@
         "en": "Wingback Workshop"
       }
     ],
-    "边路狂欢": [
-      {
-        "id": 2756,
-        "eaId": "2958",
-        "en": "Flank Festivities"
-      }
-    ],
     "进化入门": [
       {
         "id": 2491,
@@ -799,13 +818,6 @@
         "id": 2722,
         "eaId": "2922",
         "en": "Heavyweight Finisher [SP 7]"
-      }
-    ],
-    "锋芒内切": [
-      {
-        "id": 2677,
-        "eaId": "2873",
-        "en": "Cutting Edge"
       }
     ],
     "门将角色++": [
