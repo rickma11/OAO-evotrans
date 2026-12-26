@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1798308367,
+  "generated_at": 1798322759,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 122,
+  "count": 125,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -542,6 +542,13 @@
         "en": "Dead Ball+"
       }
     ],
+    "比赛星火": [
+      {
+        "id": 2784,
+        "eaId": "2989",
+        "en": "Match Spark"
+      }
+    ],
     "注定辉煌普通徽章": [
       {
         "id": 2530,
@@ -806,6 +813,13 @@
         "en": "Heavyweight Finisher [SP 7]"
       }
     ],
+    "金星战士": [
+      {
+        "id": 2783,
+        "eaId": "2988",
+        "en": "Golden Stars"
+      }
+    ],
     "门将角色++": [
       {
         "id": 2513,
@@ -872,6 +886,13 @@
         "id": 2719,
         "eaId": "2924",
         "en": "Gamechanger+ [SP 28]"
+      }
+    ],
+    "风暴之内": [
+      {
+        "id": 2785,
+        "eaId": "2975",
+        "en": "Inside the Storm"
       }
     ],
     "飘雪": [
