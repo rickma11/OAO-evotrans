@@ -5827,19 +5827,22 @@
   {
     "name": "Winter Wildcards Regular Badge",
     "CN": "冬季外卡普通队徽",
-    "timestamp": 1798149956054,
+    "timestamp": 1798279197978,
+    "source": "冬季外卡每日登录完美主义者任务",
     "futgg_id": "2774"
   },
   {
     "name": "Cold Start",
     "CN": "冷启动",
-    "timestamp": 1798149956054,
+    "timestamp": 1798277533494,
+    "source": "训练营",
     "futgg_id": "2776"
   },
   {
     "name": "Frostbite Anchor",
     "CN": "冰霜中流砥柱",
-    "timestamp": 1798149956054,
+    "timestamp": 1798277478778,
+    "source": "进化",
     "futgg_id": "2777"
   },
   {
@@ -5852,29 +5855,29 @@
   {
     "name": "Green Fireworks",
     "CN": "绿色烟花",
-    "timestamp": 1798221957107,
-    "source": "",
+    "timestamp": 1798279157762,
+    "source": "冬季外卡每日登录完美主义者任务",
     "futgg_id": "2778"
   },
   {
     "name": "Sub-Zero Strike",
     "CN": "严寒零度射门",
-    "timestamp": 1798221957107,
-    "source": "",
+    "timestamp": 1798277456785,
+    "source": "进化",
     "futgg_id": "2780"
   },
   {
     "name": "Winter Wind",
     "CN": "凛冬之风",
-    "timestamp": 1798221957107,
-    "source": "",
+    "timestamp": 1798277461167,
+    "source": "进化",
     "futgg_id": "2781"
   },
   {
     "name": "Frozen Backline III",
     "CN": "冰封后防 III",
-    "timestamp": 1798221957107,
-    "source": "",
+    "timestamp": 1798277466512,
+    "source": "进化",
     "futgg_id": "2782"
   }
 ]
