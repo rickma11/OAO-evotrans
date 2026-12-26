@@ -655,10 +655,6 @@
       "webpagedata": "冬季外卡",
       "timestamp": 1797603685451
     },
-    "Winter Wildcards Icon": {
-      "webpagedata": "冬季外卡传奇",
-      "timestamp": 1797603825473
-    },
     "Winter Wildcards Red": {
       "webpagedata": "冬季外卡红",
       "timestamp": 1797647408971
@@ -690,6 +686,10 @@
     "Season Ladder Excellence": {
       "webpagedata": "赛季卓越",
       "timestamp": 1798277582997
+    },
+    "Winter Wildcards ICON": {
+      "webpagedata": "冬季外卡传奇",
+      "timestamp": 1798286048152
     }
   },
   "sixStat": {
