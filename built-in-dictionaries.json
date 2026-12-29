@@ -2986,6 +2986,30 @@
     "Exclude Evo": {
       "webpagedata": "排除进化",
       "timestamp": 1795329077354
+    },
+    "Exclude Unselected Evolutions": {
+      "webpagedata": "排除未选中的进化项",
+      "timestamp": 1798526868248
+    },
+    "Use Every Selected Evolution": {
+      "webpagedata": "使用所有选中的进化方案",
+      "timestamp": 1798526902087
+    },
+    "Hide Evolution Combinations": {
+      "webpagedata": "隐藏进化组合",
+      "timestamp": 1798527144444
+    },
+    "Show Non-Upgraded Players": {
+      "webpagedata": "显示未升级玩家",
+      "timestamp": 1798527163331
+    },
+    "Show Multiple Versions of Same Player": {
+      "webpagedata": "展示同一球员的多个版本",
+      "timestamp": 1798527192650
+    },
+    "Hide Paid Evolutions": {
+      "webpagedata": "隐藏付费进化形态",
+      "timestamp": 1798527210540
     }
   },
   "futbin": {
