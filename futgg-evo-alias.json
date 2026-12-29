@@ -1,6 +1,6 @@
 {
   "ver": 27,
-  "generated_at": 1798409156,
+  "generated_at": 1798495556,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
   "count": 124,
   "map": {
@@ -218,6 +218,13 @@
         "id": 2777,
         "eaId": "2974",
         "en": "Frostbite Anchor"
+      }
+    ],
+    "冰霜层": [
+      {
+        "id": 2788,
+        "eaId": "2986",
+        "en": "Frost Layer"
       }
     ],
     "冷启动": [
@@ -494,13 +501,6 @@
         "id": 2591,
         "eaId": "2774",
         "en": "Bruiser+"
-      }
-    ],
-    "暴风雪建筑师": [
-      {
-        "id": 2763,
-        "eaId": "2964",
-        "en": "Blizzard Architect"
       }
     ],
     "机械舞": [
