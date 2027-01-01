@@ -5981,8 +5981,8 @@
   {
     "name": "Season Ladder Excellence [SP 27]",
     "CN": "赛季天梯卓越",
-    "timestamp": 1798520190767,
-    "source": "装饰",
+    "timestamp": 1798802323069,
+    "source": "通行证27级",
     "futgg_id": "2720"
   },
   {
@@ -6065,22 +6065,22 @@
   {
     "name": "Season Ladder Excellence [SP 27]",
     "CN": "赛季天梯卓越",
-    "timestamp": 1798567557276,
-    "source": "",
+    "timestamp": 1798802329294,
+    "source": "通行证27级",
     "futgg_id": "2526"
   },
   {
     "name": "Glacier Cannon",
     "CN": "冰川重炮",
-    "timestamp": 1798567557276,
-    "source": "",
+    "timestamp": 1798802338013,
+    "source": "进化",
     "futgg_id": "2789"
   },
   {
     "name": "Ice Cold Finisher",
     "CN": "冷若冰霜终结者",
-    "timestamp": 1798740358889,
-    "source": "",
+    "timestamp": 1798802300053,
+    "source": "进化",
     "futgg_id": "2790"
   }
 ]

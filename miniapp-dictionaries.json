@@ -313,7 +313,9 @@
       "timestamp": 1789977629013
     },
     "Liga Colombia": {
-      "webpagedata": "哥伦比亚联赛"
+      "webpagedata": "哥伦比亚联赛",
+      "shorten": "哥伦甲",
+      "timestamp": 1798802033994
     },
     "League 2274": {
       "webpagedata": "保加利亚甲级联赛",
@@ -3615,6 +3617,7 @@
     "Winter Coat": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247501186&idx=1&sn=72c6d7619a852e942f212489762b33af&chksm=90608c20a7170536d0e1b63fea7df3926b5e1cea94554a28e56134df40770100f37517801ce4#rd",
     "Winter Retreat": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247501105&idx=1&sn=9478a80c192e28fce08363e65fe8d13b&chksm=90608c93a7170585925750ba84af4eac1b14db35322c649b73a5d4cc8bed244774467ed2ae3b#rd",
     "Blizzard Architect": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247500987&idx=1&sn=5b55af5559769de6c2f4b0974b3151bf&chksm=90608d19a717040fe7c7581f94b3a5df72c60bd8ddf4d8bacec6fad84d0e89e77e1fa0aacb38#rd",
-    "Frostbite Anchor": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247501481&idx=1&sn=29d89b639145401c241aedd0deb6a3c8&chksm=90608f0ba717061d02a79b2ebdc7a86ad7b1d4a709f286fd1f1239db9d8f7ec51a20caf33b69#rd"
+    "Frostbite Anchor": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247501481&idx=1&sn=29d89b639145401c241aedd0deb6a3c8&chksm=90608f0ba717061d02a79b2ebdc7a86ad7b1d4a709f286fd1f1239db9d8f7ec51a20caf33b69#rd",
+    "Ice Cold Finisher": "https://mp.weixin.qq.com/s?__biz=MzA5MzE2NzgyMQ==&mid=2247502359&idx=1&sn=b636b65f35046d067e640cbe8006712b&chksm=906083b5a7170aa3be717ace21ae74686ab7207b138766276d01c71c0c917f434f39ebd89dd5#rd"
   }
 }
