@@ -1,8 +1,8 @@
 {
   "ver": 27,
-  "generated_at": 1798754748,
+  "generated_at": 1798841154,
   "source": "fut.gg /api/localization/27/labels/zh-cn/ + r2.fut.gg/27/all-evolutions",
-  "count": 124,
+  "count": 126,
   "map": {
     "1 对 1 紧逼+": [
       {
@@ -556,6 +556,13 @@
         "en": "Slide Tackle+"
       }
     ],
+    "火热连胜": [
+      {
+        "id": 2791,
+        "eaId": "2999",
+        "en": "Hot Streak"
+      }
+    ],
     "灵动迅捷+": [
       {
         "id": 2598,
@@ -790,6 +797,13 @@
         "id": 2568,
         "eaId": "2783",
         "en": "Long Throw+"
+      }
+    ],
+    "重振旗鼓": [
+      {
+        "id": 2792,
+        "eaId": "2997",
+        "en": "Second Wind"
       }
     ],
     "重量级终结者": [
